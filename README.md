@@ -19,7 +19,7 @@
 
 ## 🌟 项目特色
 
-- **🇺🇦 乌克兰主题**: 采用乌克兰国旗的经典蓝色(#005BBB)和黄色(#FFD700)色彩
+- **🇺🇦 乌克兰主题**: 采用乌克兰国旗的经典蓝色(#005BBB)和黄色(#F5C84C)色彩
 - **📱 响应式设计**: 完美适配桌面、平板和移动设备
 - **🎨 现代化UI**: 简洁优雅的界面设计，优秀的用户体验
 - **⚡ 快速导航**: 平滑滚动和智能导航功能
@@ -91,8 +91,8 @@ webnav-hub/
 
 ### 色彩系统
 - **主色调**: 乌克兰蓝色 (#005BBB) - 象征天空与海洋
-- **辅助色**: 乌克兰黄色 (#FFD700) - 象征阳光与麦田
-- **背景色**: 深色系 (#0d0d0d, #1a1a1a) - 提供舒适的阅读体验
+- **辅助色**: 乌克兰黄色 (#F5C84C) - 象征阳光与麦田
+- **背景色**: 深色系 (#0A111F, #111B2E) - 提供舒适的阅读体验
 
 ### 交互设计
 - **悬停效果**: 卡片悬停时有轻微上移和阴影效果
@@ -121,9 +121,9 @@ webnav-hub/
 ```css
 :root {
   --primary-color: #005BBB;    /* 主色调 */
-  --secondary-color: #FFD700;  /* 辅助色 */
-  --bg-color: #0d0d0d;        /* 背景色 */
-  --card-bg-color: #1a1a1a;    /* 卡片背景色 */
+  --secondary-color: #F5C84C;  /* 辅助色 */
+  --bg-color: #0A111F;        /* 背景色 */
+  --card-bg-color: #111B2E;    /* 卡片背景色 */
   --text-color: #fff;          /* 文字颜色 */
 }
 ```
@@ -187,7 +187,7 @@ An elegant personal navigation website designed with Ukrainian flag color theme,
 
 ## 🌟 Project Features
 
-- **🇺🇦 Ukrainian Theme**: Using the classic blue (#005BBB) and yellow (#FFD700) colors of the Ukrainian flag
+- **🇺🇦 Ukrainian Theme**: Using the classic blue (#005BBB) and yellow (#F5C84C) colors of the Ukrainian flag
 - **📱 Responsive Design**: Perfect adaptation for desktop, tablet and mobile devices
 - **🎨 Modern UI**: Clean and elegant interface design with excellent user experience
 - **⚡ Fast Navigation**: Smooth scrolling and intelligent navigation functions
@@ -259,8 +259,8 @@ webnav-hub/
 
 ### Color System
 - **Primary Color**: Ukrainian Blue (#005BBB) - Symbolizing sky and ocean
-- **Secondary Color**: Ukrainian Yellow (#FFD700) - Symbolizing sunshine and wheat fields
-- **Background Color**: Dark colors (#0d0d0d, #1a1a1a) - Providing comfortable reading experience
+- **Secondary Color**: Ukrainian Yellow (#F5C84C) - Symbolizing sunshine and wheat fields
+- **Background Color**: Dark colors (#0A111F, #111B2E) - Providing comfortable reading experience
 
 ### Interaction Design
 - **Hover Effects**: Cards have slight upward movement and shadow effects when hovered
@@ -289,9 +289,9 @@ Modify CSS variables in the `:root` style of `index.html` file:
 ```css
 :root {
   --primary-color: #005BBB;    /* Primary color */
-  --secondary-color: #FFD700;  /* Secondary color */
-  --bg-color: #0d0d0d;        /* Background color */
-  --card-bg-color: #1a1a1a;    /* Card background color */
+  --secondary-color: #F5C84C;  /* Secondary color */
+  --bg-color: #0A111F;        /* Background color */
+  --card-bg-color: #111B2E;    /* Card background color */
   --text-color: #fff;          /* Text color */
 }
 ```
@@ -355,7 +355,7 @@ If you have any questions or suggestions, please contact us through:
 
 ## 🌟 Особливості проекту
 
-- **🇺🇦 Українська тема**: Використання класичного синього (#005BBB) та жовтого (#FFD700) кольорів українського прапора
+- **🇺🇦 Українська тема**: Використання класичного синього (#005BBB) та жовтого (#F5C84C) кольорів українського прапора
 - **📱 Адаптивний дизайн**: Ідеальна адаптація для настільних ПК, планшетів та мобільних пристроїв
 - **🎨 Сучасний інтерфейс**: Чистий та елегантний дизайн інтерфейсу з відмінним користувацьким досвідом
 - **⚡ Швидка навігація**: Плавна прокрутка та функції інтелектуальної навігації
@@ -427,8 +427,8 @@ webnav-hub/
 
 ### Система кольорів
 - **Основний колір**: Український синій (#005BBB) - Символізує небо та океан
-- **Допоміжний колір**: Український жовтий (#FFD700) - Символізує сонце та поля пшениці
-- **Колір фону**: Темні кольори (#0d0d0d, #1a1a1a) - Забезпечують комфортний досвід читання
+- **Допоміжний колір**: Український жовтий (#F5C84C) - Символізує сонце та поля пшениці
+- **Колір фону**: Темні кольори (#0A111F, #111B2E) - Забезпечують комфортний досвід читання
 
 ### Дизайн взаємодії
 - **Ефекти наведення**: Картки мають легкий рух вгору та ефекти тіні при наведенні
@@ -457,9 +457,9 @@ webnav-hub/
 ```css
 :root {
   --primary-color: #005BBB;    /* Основний колір */
-  --secondary-color: #FFD700;  /* Допоміжний колір */
-  --bg-color: #0d0d0d;        /* Колір фону */
-  --card-bg-color: #1a1a1a;    /* Колір фону картки */
+  --secondary-color: #F5C84C;  /* Допоміжний колір */
+  --bg-color: #0A111F;        /* Колір фону */
+  --card-bg-color: #111B2E;    /* Колір фону картки */
   --text-color: #fff;          /* Колір тексту */
 }
 ```
