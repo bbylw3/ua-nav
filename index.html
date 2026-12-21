@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#021029" />
   <meta name="text-scale" content="scale" />
   <meta name="description" content="WebNav Hub —— 乌克兰主题的个人导航站：夜空、麦浪与金色余晖之间，收拢 AI 搜索、社交媒体、实用工具、科技资讯、云存储与电子邮箱等常用站点。" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23173C74%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230B1D3D%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23071224%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M32%2012%2052%2032%2032%2052%2012%2032Z%27%20fill%3D%27none%27%20stroke%3D%27%23F5C84C%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M32%2024%2040%2032%2032%2040%2024%2032Z%27%20fill%3D%27%23F5C84C%27%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3CclipPath%20id%3D%27c%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Crect%20width%3D%2764%27%20height%3D%2732%27%20fill%3D%27%230057B7%27%2F%3E%3Crect%20y%3D%2732%27%20width%3D%2764%27%20height%3D%2732%27%20fill%3D%27%23FFD700%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
   <title>WebNav Hub</title>
   <style>
     @font-face {
@@ -34,6 +34,7 @@
        --------------------------------------------------------------------------
        实现要点（依据 Modern Web Guidance）：
        · 设计 token 集中管理；浏览器 UI 主题化（::selection / scrollbar-color / accent-color）
+       · favicon 采用乌克兰国旗（#0057B7 / #FFD700）
        · 滚动驱动动画：进度条 scroll(root)、卡片入场 view() —— 均带 @supports + 脚本兜底
        · Scroll-state 容器查询：吸顶导航变色、回到顶部按钮随滚动出现（带 @supports 回退）
        · CSS 锚点定位导航下划线（position-anchor / anchor()），不支持时退化为静态下划线
