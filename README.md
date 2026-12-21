@@ -44,10 +44,10 @@
 ## 🛠️ 技术栈
 
 - **前端框架**: 纯HTML5 + CSS3 + JavaScript
-- **样式预处理**: CSS变量 (CSS Custom Properties)
-- **图标库**: Font Awesome 6.7.2
-- **响应式布局**: CSS Grid + Flexbox
-- **动画效果**: CSS Transitions + Transforms
+- **样式方案**: CSS变量 + `@layer` + `clamp()` + 容器查询
+- **图标**: Font Awesome Free 6.7.2（内联 SVG Sprite，无外部请求）
+- **响应式布局**: CSS Grid（自适应 `auto-fill`）+ Flexbox
+- **动画效果**: CSS Transitions + 滚动驱动动画（遵循 `prefers-reduced-motion`）
 
 ## 🚀 快速开始
 
@@ -101,19 +101,17 @@ webnav-hub/
 
 ## 🌍 浏览器兼容性
 
-- ✅ Chrome 70+
-- ✅ Firefox 65+
-- ✅ Safari 12+
-- ✅ Edge 79+
-- ✅ 移动浏览器 (iOS Safari, Chrome Mobile)
+- ✅ Chrome / Edge 104+
+- ✅ Firefox 97+
+- ✅ Safari 15.4+
+- ✅ 移动浏览器 (iOS Safari 15.4+, Chrome Mobile)
+- ℹ️ 原生 scrollspy（`scroll-target-group`）与滚动状态查询需要 Chrome / Edge 140+，其他浏览器自动使用降级方案
 
-## 📱 响应式断点
+## 📱 响应式布局
 
-- **桌面端**: > 1200px
-- **平板端**: 768px - 1200px
-- **移动端**: < 768px
-- **小屏手机**: < 480px
-- **超小屏**: < 360px
+- 自适应网格（`auto-fill` + `minmax()`）随可用宽度自动增减列数
+- 标题与卡片字号使用 `clamp()` 流式缩放，不锁定根字号
+- 导航栏自动换行，并同步 `scroll-padding-top`，锚点跳转不被遮挡
 
 ## 🔧 自定义配置
 
@@ -214,10 +212,10 @@ An elegant personal navigation website designed with Ukrainian flag color theme,
 ## 🛠️ Tech Stack
 
 - **Frontend Framework**: Pure HTML5 + CSS3 + JavaScript
-- **Style Processing**: CSS Variables (CSS Custom Properties)
-- **Icon Library**: Font Awesome 6.7.2
-- **Responsive Layout**: CSS Grid + Flexbox
-- **Animation Effects**: CSS Transitions + Transforms
+- **Styling**: CSS Variables + `@layer` + `clamp()` + container queries
+- **Icons**: Font Awesome Free 6.7.2 (inline SVG sprite, no external requests)
+- **Responsive Layout**: CSS Grid (adaptive `auto-fill`) + Flexbox
+- **Animation Effects**: CSS Transitions + scroll-driven animations (respects `prefers-reduced-motion`)
 
 ## 🚀 Quick Start
 
@@ -271,19 +269,17 @@ webnav-hub/
 
 ## 🌍 Browser Compatibility
 
-- ✅ Chrome 70+
-- ✅ Firefox 65+
-- ✅ Safari 12+
-- ✅ Edge 79+
-- ✅ Mobile browsers (iOS Safari, Chrome Mobile)
+- ✅ Chrome / Edge 104+
+- ✅ Firefox 97+
+- ✅ Safari 15.4+
+- ✅ Mobile browsers (iOS Safari 15.4+, Chrome Mobile)
+- ℹ️ Native scrollspy (`scroll-target-group`) and scroll-state queries need Chrome / Edge 140+; other browsers use automatic fallbacks
 
-## 📱 Responsive Breakpoints
+## 📱 Responsive Layout
 
-- **Desktop**: > 1200px
-- **Tablet**: 768px - 1200px
-- **Mobile**: < 768px
-- **Small Phone**: < 480px
-- **Ultra Small**: < 360px
+- Adaptive grid (`auto-fill` + `minmax()`) changes column count with available width
+- Fluid heading and card type with `clamp()`; the root font size stays untouched
+- The nav wraps automatically and `scroll-padding-top` keeps anchor targets clear of it
 
 ## 🔧 Customization
 
@@ -384,10 +380,10 @@ If you have any questions or suggestions, please contact us through:
 ## 🛠️ Технологічний стек
 
 - **Фронтенд фреймворк**: Чистий HTML5 + CSS3 + JavaScript
-- **Обробка стилів**: CSS Змінні (CSS Custom Properties)
-- **Бібліотека іконок**: Font Awesome 6.7.2
-- **Адаптивна верстка**: CSS Grid + Flexbox
-- **Анімаційні ефекти**: CSS Transitions + Transforms
+- **Стилі**: CSS Змінні + `@layer` + `clamp()` + контейнерні запити
+- **Іконки**: Font Awesome Free 6.7.2 (вбудований SVG-спрайт, без зовнішніх запитів)
+- **Адаптивна верстка**: CSS Grid (адаптивний `auto-fill`) + Flexbox
+- **Анімаційні ефекти**: CSS Transitions + анімації на основі прокрутки (з повагою до `prefers-reduced-motion`)
 
 ## 🚀 Швидкий старт
 
@@ -441,19 +437,17 @@ webnav-hub/
 
 ## 🌍 Сумісність браузерів
 
-- ✅ Chrome 70+
-- ✅ Firefox 65+
-- ✅ Safari 12+
-- ✅ Edge 79+
-- ✅ Мобільні браузери (iOS Safari, Chrome Mobile)
+- ✅ Chrome / Edge 104+
+- ✅ Firefox 97+
+- ✅ Safari 15.4+
+- ✅ Мобільні браузери (iOS Safari 15.4+, Chrome Mobile)
+- ℹ️ Нативний scrollspy (`scroll-target-group`) та запити стану прокрутки потребують Chrome / Edge 140+; інші браузери використовують автоматичні резервні варіанти
 
-## 📱 Адаптивні точки перелому
+## 📱 Адаптивна верстка
 
-- **Настільний ПК**: > 1200px
-- **Планшет**: 768px - 1200px
-- **Мобільний**: < 768px
-- **Малий телефон**: < 480px
-- **Надмалий**: < 360px
+- Адаптивна сітка (`auto-fill` + `minmax()`) змінює кількість колонок за доступною шириною
+- Заголовки та шрифт карток плавно масштабуються через `clamp()`; базовий розмір шрифту не фіксується
+- Навігація переноситься автоматично, а `scroll-padding-top` не дає їй перекривати цілі якорів
 
 ## 🔧 Налаштування
 
