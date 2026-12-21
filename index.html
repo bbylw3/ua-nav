@@ -391,32 +391,8 @@
       align-items: center;
     }
 
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.95rem;
-      margin: 0;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-      text-wrap: balance;
-      text-shadow: 0 1px 12px rgba(2, 14, 40, 0.6);
-    }
-
-    .kicker-line {
-      inline-size: clamp(1.5rem, 4vw, 2.6rem);
-      block-size: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 215, 94, 0.85));
-
-      &:last-child {
-        transform: scaleX(-1);
-      }
-    }
-
     .hero-title {
-      margin: 0.7rem 0 0;
+      margin: 0;
       font-family: var(--font-serif);
       font-weight: 600;
       font-size: clamp(2.9rem, 1.4rem + 5.6vw, 5.25rem);
@@ -1355,12 +1331,6 @@
         padding-inline: 1rem;
       }
 
-      .hero-kicker {
-        font-size: 0.66rem;
-        letter-spacing: 0.28em;
-        gap: 0.7rem;
-      }
-
       .hero-sub {
         letter-spacing: 0.045em;
       }
@@ -1589,7 +1559,6 @@
     <div class="sun" aria-hidden="true"></div>
 
     <div class="hero-content">
-      <p class="hero-kicker"><span class="kicker-line" aria-hidden="true"></span>WebNav · 个人导航<span class="kicker-line" aria-hidden="true"></span></p>
       <h1 class="hero-title">WebNav <em>Hub</em></h1>
       <p class="hero-sub">夜色作幕，麦浪为序。把每天要去的网站，安静地收进同一页。</p>
 
