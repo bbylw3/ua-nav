@@ -1,0 +1,1464 @@
+/* ==========================================================================
+   WebNav Hub — "Ніч над степом / 草原夜色" 主题
+   配色：乌克兰经典蓝黄 —— 第聂伯河夏夜的天蓝 (#0057B7 系) 与金色麦田 (#FFD700 系)
+   画面母题：星空、落日余晖、丘陵剪影、麦穗与刺绣纹样
+   --------------------------------------------------------------------------
+   实现要点（依据 Modern Web Guidance）：
+   · 设计 token 集中管理；浏览器 UI 主题化（::selection / scrollbar-color / accent-color）
+   · favicon 采用乌克兰国旗（#0057B7 / #FFD700）
+   · 滚动驱动动画：进度条 scroll(root)、卡片入场 view() —— 均带 @supports + 脚本兜底
+   · Scroll-state 容器查询：吸顶导航变色、回到顶部按钮随滚动出现（带 @supports 回退）
+   · CSS 锚点定位导航下划线（position-anchor / anchor()），不支持时退化为静态下划线
+   · 滚动高亮（scrollspy）用 rAF 节流的轻量脚本，同时服务所有浏览器
+   · prefers-reduced-motion 逐项处理：默认静态，仅在 no-preference 下启用位移动效
+   · prefers-contrast / forced-colors 适配
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Tier 1：字面色板（乌克兰蓝黄 + 草原夜色） ---- */
+  --flag-blue: #0057b7;
+  --flag-yellow: #ffd700;
+
+  --medallion-hi: #1a4698;
+  --blue-950: #021029;
+  --blue-900: #041736;
+  --blue-850: #062150;
+  --blue-800: #0a2860;
+  --blue-750: #10347a;
+  --blue-700: #0b2a62;
+  --blue-600: #16439a;
+
+  --gold-200: #fff0b3;
+  --gold-300: #ffe57a;
+  --gold-350: #ffe98f;
+  --gold-400: #ffd447;
+  --gold-450: #ffd75e;
+  --gold-500: #f0b81f;
+  --gold-pale-ink: #08306e;
+
+  --ivory-50: #fff6dc;
+  --paper: #fff3d8;
+  --sky-50: #eef2fb;
+  --sky-100: #e4ebf8;
+  --sky-200: #a9c2ea;
+
+  /* ---- Tier 2：语义 token ---- */
+  --bg: var(--blue-850);
+  --bg-deep: var(--blue-900);
+  --bg-night: var(--blue-950);
+  --ink: var(--blue-850);
+  --text: var(--sky-50);
+  --text-soft: var(--sky-100);
+  --muted: var(--sky-200);
+  --ivory: var(--ivory-50);
+
+  --gold: var(--gold-400);
+  --gold-bright: var(--gold-300);
+  --gold-pale: var(--gold-200);
+  --gold-deep: var(--gold-500);
+  --gold-soft: var(--gold-450);
+  --gold-hover-title: var(--gold-350);
+
+  --focus: #ffe066;
+
+  --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC",
+    "WenQuanYi Zen Hei", sans-serif;
+  --font-serif: "Cormorant Garamond", "Songti SC", "STSong", "Noto Serif SC",
+    "Source Han Serif SC", "AR PL UMing CN", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --nav-h: 4.2rem;
+
+  /* 浏览器原生滚动条（thumb 与 track 对比度 > 3:1） */
+  --scrollbar-thumb: var(--gold-500);
+  --scrollbar-track: var(--blue-900);
+
+  accent-color: var(--gold);
+}
+
+/* 触控指针：放大目标到 44px 以上（WCAG 2.5.5） */
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 不覆盖根字号：保留 <meta name="text-scale" content="scale"> 的操作系统文字缩放 */
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 固定氛围光晕：独立合成层，避免固定背景在移动端跟随滚动重绘 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(72rem 40rem at 92% 4%, rgba(34, 116, 236, 0.3), transparent 62%),
+    radial-gradient(46rem 30rem at -4% 46%, rgba(255, 212, 64, 0.07), transparent 64%);
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* 内联 SVG sprite 不参与布局 */
+.icon-sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.7rem 1.15rem;
+  border-radius: 0.7rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: top 0.25s ease;
+
+  &:focus-visible {
+    top: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   顶部滚动进度：一根极细的金线（滚动驱动动画 + 脚本兜底）
+   -------------------------------------------------------------------------- */
+@keyframes grow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  block-size: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(255, 212, 68, 0.25), var(--gold) 55%, var(--gold-pale));
+  pointer-events: none;
+  display: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    display: block;
+
+    @supports (animation-timeline: scroll()) {
+      animation: grow-progress auto linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* ==========================================================================
+   HERO —— 蓝黄交响的夏夜草原
+   天空是乌克兰蓝，落日、余晖与麦穗是乌克兰黄；不摆放任何旗面
+   ========================================================================== */
+@keyframes twinkle {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.15deg);
+  }
+  to {
+    transform: rotate(1.15deg);
+  }
+}
+
+@keyframes firefly-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.35;
+    transform: translate3d(14px, -26px, 0) scale(1.1);
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-10px, -46px, 0) scale(0.9);
+  }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.2rem, 6vw, 4.7rem) 1.25rem clamp(13rem, 19vw, 16.5rem);
+  text-align: center;
+  background:
+    radial-gradient(
+      64% 52% at 79% 96%,
+      rgba(255, 208, 44, 0.7) 0%,
+      rgba(255, 196, 30, 0.32) 30%,
+      rgba(255, 186, 10, 0.12) 52%,
+      rgba(255, 180, 0, 0) 74%
+    ),
+    linear-gradient(
+      180deg,
+      #021029 0%,
+      #031a3f 14%,
+      #04295f 28%,
+      #06397f 42%,
+      #084898 56%,
+      #0b56ae 68%,
+      #0f63c4 78%,
+      #1670d0 88%,
+      #1e79d8 100%
+    );
+  background-blend-mode: screen, normal;
+}
+
+/* 极细胶片颗粒：压住大面积渐变在屏幕上的色带 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.hero-stars {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 0;
+  width: 100%;
+  height: 58%;
+  pointer-events: none;
+}
+
+.hero-stars .star {
+  fill: #fff8e4;
+}
+
+.hero-stars .star--warm {
+  fill: #ffe9a8;
+}
+
+.hero-stars .star--tw {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: twinkle 5.6s ease-in-out infinite alternate;
+    animation-delay: var(--tw-delay, 0s);
+  }
+}
+
+/* 落日：一轮经典的乌克兰黄，半沉入远丘 */
+.sun {
+  position: absolute;
+  z-index: 0;
+  inset-inline-end: clamp(2rem, 16vw, 16rem);
+  inset-block-end: clamp(5rem, 8.2vw, 8.2rem);
+  inline-size: clamp(5.6rem, 11vw, 9.4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 36%, #fffbd6 0%, #ffe766 36%, #ffd700 70%, #f2b705 100%);
+  box-shadow:
+    0 0 38px 6px rgba(255, 214, 24, 0.58),
+    0 0 120px 38px rgba(255, 198, 10, 0.3),
+    0 0 240px 80px rgba(255, 186, 0, 0.16);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.9rem, 1.4rem + 5.6vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: 0.012em;
+  color: #fff7e2;
+  text-wrap: balance;
+  /* 拉丁字形由内嵌 Cormorant Garamond 渲染；回退字体按主字体 x-height 缩放，避免换字跳动 */
+  font-size-adjust: from-font;
+  text-shadow: 0 2px 34px rgba(1, 12, 36, 0.55);
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding-right: 0.04em;
+  background: linear-gradient(178deg, #fff2a8 8%, #ffd700 54%, #f2b705 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 24px rgba(255, 214, 40, 0.38));
+}
+
+.hero-sub {
+  margin: 0.95rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(0.9rem, 0.84rem + 0.25vw, 1rem);
+  line-height: 1.95;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  text-wrap: pretty;
+  text-shadow: 0 1px 16px rgba(1, 10, 30, 0.65);
+}
+
+/* 搜索框：一枚安静的玻璃胶囊 */
+.search-shell {
+  width: min(100%, 36rem);
+  margin-top: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+.search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 3.45rem;
+  padding: 0 0.9rem 0 1.15rem;
+  border-radius: 999px;
+  background: rgba(4, 24, 62, 0.62);
+  border: 1px solid rgba(255, 226, 140, 0.24);
+  box-shadow:
+    0 24px 50px -26px rgba(0, 8, 28, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+
+  &:focus-within {
+    border-color: rgba(255, 219, 70, 0.82);
+    background: rgba(4, 22, 58, 0.82);
+    box-shadow:
+      0 0 0 4px rgba(255, 219, 70, 0.12),
+      0 26px 54px -24px rgba(0, 8, 28, 0.9);
+  }
+
+  /* 不支持 backdrop-filter 的浏览器：用更实的底色保证可读性 */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgba(4, 24, 62, 0.9);
+
+    &:focus-within {
+      background: rgba(4, 22, 58, 0.96);
+    }
+  }
+}
+
+.search-icon {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--gold-soft);
+  transition: color 0.3s ease;
+
+  .search-form:focus-within & {
+    color: var(--gold-bright);
+  }
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0.85rem;
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--ivory);
+  caret-color: var(--gold);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  -webkit-appearance: none;
+  appearance: none;
+
+  &::placeholder {
+    color: rgba(214, 228, 250, 0.8);
+  }
+
+  &::-webkit-search-cancel-button,
+  &::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+.search-kbd {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 1.65rem;
+  height: 1.65rem;
+  padding: 0 0.4rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 226, 140, 0.26);
+  background: rgba(255, 226, 140, 0.07);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.search-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 226, 140, 0.1);
+  color: var(--gold-soft);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+
+  &[hidden] {
+    display: none;
+  }
+
+  & svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--gold);
+      color: var(--ink);
+      transform: rotate(90deg);
+    }
+  }
+}
+
+/* 提示行：深色小胶囊托底，保证压在明亮天蓝渐变上仍有充足对比度 */
+.search-hint {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.85rem auto 0;
+  padding: 0.3rem 0.95rem;
+  min-height: 1.3rem;
+  border-radius: 999px;
+  background: rgba(3, 18, 48, 0.52);
+  border: 1px solid rgba(255, 226, 140, 0.12);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: #e6eefc;
+  text-wrap: pretty;
+  transition: color 0.3s ease, background-color 0.3s ease;
+
+  & kbd {
+    padding: 0.1em 0.42em;
+    border-radius: 0.35em;
+    border: 1px solid rgba(255, 226, 140, 0.24);
+    background: rgba(255, 226, 140, 0.07);
+    color: var(--gold-bright);
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+
+  & b {
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  &.is-active {
+    color: #ffffff;
+    background: rgba(3, 18, 48, 0.68);
+  }
+}
+
+/* ---- 地景：远丘、近丘与麦穗 ---- */
+.hero-land {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 1;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.hills {
+  width: 100%;
+  height: clamp(9.5rem, 16.5vw, 15.5rem);
+}
+
+.wheat {
+  position: absolute;
+  inset-block-end: -2px;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+
+.wheat-left {
+  inset-inline-start: clamp(-1.25rem, 1vw, 1rem);
+  width: clamp(10rem, 21vw, 19rem);
+  color: #ffd95c;
+  opacity: 1;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sway 8.5s ease-in-out infinite alternate;
+  }
+}
+
+.wheat-right {
+  inset-inline-end: clamp(-1.5rem, 0.2vw, 0.5rem);
+  width: clamp(7rem, 13vw, 11.5rem);
+  color: #f6c63e;
+  opacity: 0.88;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sway 10.5s ease-in-out -3.2s infinite alternate-reverse;
+  }
+}
+
+/* 萤火：黄昏麦田上缓慢明灭的光点 */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.firefly {
+  position: absolute;
+  inset-inline-start: var(--fx, 50%);
+  inset-block-start: var(--fy, 50%);
+  width: var(--fs, 4px);
+  height: var(--fs, 4px);
+  border-radius: 50%;
+  background: #ffe566;
+  box-shadow:
+    0 0 10px 2px rgba(255, 224, 100, 0.8),
+    0 0 24px 6px rgba(255, 200, 40, 0.36);
+  /* 降低动效偏好下保持为静止的微光点 */
+  opacity: 0.55;
+
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+    animation: firefly-drift var(--fd, 9s) ease-in-out infinite;
+    animation-delay: var(--fdl, 0s);
+  }
+}
+
+/* ==========================================================================
+   粘性导航：深蓝细条 + 金色锚点下划线
+   · scroll-state 容器查询在吸顶时加深底色；脚本仅在 @supports 失败时补 .is-stuck
+   ========================================================================== */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  container-type: scroll-state;
+  container-name: site-nav;
+}
+
+.nav-bar {
+  padding: 0 max(1rem, env(safe-area-inset-left)) 0 max(1rem, env(safe-area-inset-right));
+  background: rgba(6, 30, 74, 0.74);
+  border-bottom: 1px solid rgba(255, 222, 120, 0.13);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgba(6, 30, 74, 0.94);
+  }
+}
+
+/* 吸顶状态：原生 scroll-state 容器查询 */
+@container site-nav scroll-state(stuck: top) {
+  .nav-bar {
+    background: rgba(4, 24, 62, 0.92);
+    box-shadow: 0 18px 36px -26px rgba(0, 6, 24, 0.9);
+  }
+}
+
+/* 回退：不支持 scroll-state 的浏览器由脚本切换 .is-stuck */
+.site-nav.is-stuck .nav-bar {
+  background: rgba(4, 24, 62, 0.92);
+  box-shadow: 0 18px 36px -26px rgba(0, 6, 24, 0.9);
+}
+
+.nav-track {
+  position: relative;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.nav-list {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 金色滑动下划线：锚点定位到当前激活链接（不需要额外 DOM 节点） */
+.nav-list::before {
+  content: "";
+  display: none;
+}
+
+@supports (position-anchor: --nav-active) and (anchor-name: --nav-active) {
+  .nav-list::before {
+    display: block;
+    position: absolute;
+    position-anchor: --nav-active;
+    inset-block-start: calc(anchor(self-end) - 2px);
+    inset-inline-start: anchor(self-start);
+    inset-inline-end: anchor(self-end);
+    block-size: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 212, 68, 0) 0%,
+      #ffd700 22%,
+      #ffe98a 50%,
+      #ffd700 78%,
+      rgba(255, 212, 68, 0) 100%
+    );
+    box-shadow: 0 0 14px rgba(255, 214, 40, 0.8);
+    opacity: 0;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: inset 0.42s cubic-bezier(0.25, 1, 0.35, 1), opacity 0.3s ease;
+    }
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      box-shadow: none;
+    }
+  }
+
+  .nav-list:has(a.is-active)::before {
+    opacity: 1;
+  }
+
+  .nav-list a.is-active {
+    anchor-name: --nav-active;
+  }
+}
+
+/* 回退：不支持锚点定位时，激活项用文字下划线标出（不只依赖颜色） */
+@supports not ((position-anchor: --nav-active) and (anchor-name: --nav-active)) {
+  .nav-list a.is-active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.42em;
+  }
+}
+
+.nav-list a {
+  display: block;
+  min-block-size: var(--target-size, 24px);
+  padding: 1.02rem 1.15rem 0.96rem;
+  color: rgba(222, 233, 252, 0.66);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.28s ease;
+
+  &:hover {
+    color: var(--ivory);
+  }
+
+  &.is-active {
+    color: var(--gold-bright);
+  }
+
+  &:focus-visible {
+    outline-offset: -4px;
+    border-radius: 6px;
+  }
+}
+
+/* ==========================================================================
+   内容区
+   ========================================================================== */
+main {
+  padding: 0 1.25rem clamp(2.4rem, 5vw, 4rem);
+}
+
+.category {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding-top: clamp(2.9rem, 5vw, 4.4rem);
+}
+
+/* 程序聚焦目标（导航跳转 / 跳转链接）：区域本身不需要焦点环 */
+.category:focus,
+.category:focus-visible {
+  outline: none;
+}
+
+.category-head {
+  margin-bottom: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+
+.category-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.category-mark {
+  flex: none;
+  width: 0.78rem;
+  height: 0.78rem;
+  color: var(--gold);
+  filter: drop-shadow(0 0 8px rgba(255, 214, 40, 0.65));
+}
+
+.category-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.15rem + 1.15vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.category-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 214, 64, 0.55) 0%,
+    rgba(255, 214, 64, 0.18) 32%,
+    rgba(255, 214, 64, 0) 78%
+  );
+}
+
+.category-desc {
+  margin: 0.42rem 0 0 1.63rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8.1rem, 100%), 1fr));
+  gap: clamp(0.55rem, 1vw, 0.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-card {
+  position: relative;
+  border-radius: 15px;
+  background:
+    radial-gradient(130% 72% at 50% 0%, rgba(255, 214, 80, 0.1) 0%, rgba(255, 214, 80, 0) 58%),
+    linear-gradient(180deg, var(--blue-750) 0%, var(--blue-800) 100%);
+  border: 1px solid rgba(255, 222, 120, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 190, 0.16),
+    inset 0 -1px 0 rgba(0, 6, 24, 0.35),
+    0 4px 10px -5px rgba(0, 6, 24, 0.45);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1), border-color 0.35s ease,
+    box-shadow 0.35s ease, background-color 0.35s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      140px circle at var(--mx, 50%) var(--my, 40%),
+      rgba(255, 224, 102, 0.17),
+      transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  & > a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.62rem;
+    height: 100%;
+    padding: 1.05rem 0.55rem 0.95rem;
+    border-radius: inherit;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* 圆徽：蓝底黄图 —— 悬停时反转成黄底蓝图 */
+.card-medallion {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  color: var(--gold-soft);
+  background: radial-gradient(circle at 34% 28%, var(--medallion-hi) 0%, var(--blue-700) 74%);
+  border: 1px solid rgba(255, 216, 90, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 6px rgba(0, 8, 28, 0.35),
+    0 0 0 3px rgba(255, 214, 80, 0.06);
+  transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease,
+    box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.card-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--paper);
+  overflow-wrap: break-word;
+  text-shadow: 0 1px 8px rgba(0, 8, 28, 0.45);
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .link-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 215, 70, 0.78);
+    background:
+      radial-gradient(130% 78% at 50% 0%, rgba(255, 214, 80, 0.2) 0%, rgba(255, 214, 80, 0) 60%),
+      linear-gradient(180deg, var(--blue-600) 0%, #0e3172 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 190, 0.24),
+      0 18px 34px -18px rgba(0, 6, 24, 0.9),
+      0 0 26px -8px rgba(255, 214, 48, 0.5);
+  }
+
+  .link-card:hover::before {
+    opacity: 1;
+  }
+
+  .link-card:hover .card-medallion {
+    color: var(--gold-pale-ink);
+    border-color: #ffe680;
+    background: linear-gradient(180deg, #ffe97a 0%, #ffd700 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 0 0 4px rgba(255, 222, 90, 0.16),
+      0 10px 24px -8px rgba(255, 205, 20, 0.7);
+    transform: translateY(-1px) scale(1.05);
+  }
+
+  .link-card:hover .card-title {
+    color: var(--gold-hover-title);
+  }
+}
+
+.link-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.link-card[hidden] {
+  display: none;
+}
+
+/* ---- 卡片滚动入场 ----
+   1) 支持滚动驱动动画：view() 视口时间线，零 JS、走合成器
+   2) 否则由脚本添加 html.reveal-ready + .is-in，用 IntersectionObserver 兜底
+   3) 降低动效偏好：默认完全静态可见 */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes card-enter {
+      from {
+        opacity: 0;
+        translate: 0 14px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .link-card {
+      animation: card-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes card-enter-fallback {
+      from {
+        opacity: 0;
+        translate: 0 14px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    html.reveal-ready .link-card {
+      opacity: 0;
+    }
+
+    html.reveal-ready .link-card.is-in {
+      animation: card-enter-fallback 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 40ms);
+    }
+  }
+}
+
+/* 空状态 */
+.empty-state {
+  max-width: 30rem;
+  margin: clamp(2rem, 6vw, 3.6rem) auto 0;
+  padding: 2.6rem 1.5rem;
+  text-align: center;
+  border: 1px dashed rgba(255, 222, 120, 0.28);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: inset 0 0 60px rgba(0, 20, 60, 0.25);
+
+  & h3 {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ivory);
+    text-wrap: balance;
+  }
+
+  & p {
+    margin: 0;
+    font-size: 0.84rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  & kbd {
+    padding: 0.1em 0.42em;
+    border-radius: 0.35em;
+    border: 1px solid rgba(255, 226, 140, 0.24);
+    background: rgba(255, 226, 140, 0.07);
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  color: var(--gold-soft);
+  background: rgba(255, 214, 68, 0.08);
+  border: 1px solid rgba(255, 214, 68, 0.32);
+
+  & svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}
+
+/* ==========================================================================
+   页脚：刺绣纹样带 + 一句致意
+   ========================================================================== */
+.site-footer {
+  padding: clamp(2.4rem, 4.5vw, 3.6rem) 1.25rem clamp(2.4rem, 4vw, 3.2rem);
+  text-align: center;
+}
+
+.footer-band {
+  width: min(19rem, 68vw);
+  height: auto;
+  margin: 0 auto clamp(1.1rem, 2.4vw, 1.55rem);
+  opacity: 0.92;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.footer-em {
+  margin: 0 0.25em;
+  color: var(--gold-soft);
+}
+
+/* ==========================================================================
+   右下浮动按钮
+   ========================================================================== */
+.dock {
+  position: fixed;
+  right: max(clamp(1rem, 2.5vw, 1.6rem), env(safe-area-inset-right));
+  bottom: max(clamp(1rem, 2.5vw, 1.6rem), env(safe-area-inset-bottom));
+  z-index: 800;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dock-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-inline-size: var(--target-size, 24px);
+  min-block-size: var(--target-size, 24px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 222, 120, 0.28);
+  background: rgba(6, 28, 68, 0.8);
+  color: var(--gold-soft);
+  cursor: pointer;
+  box-shadow: 0 14px 28px -14px rgba(0, 8, 28, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease,
+    transform 0.3s ease, box-shadow 0.3s ease;
+
+  & svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: currentColor;
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--gold-pale-ink);
+      border-color: #ffe680;
+      background: linear-gradient(180deg, #ffe97a 0%, #ffd700 100%);
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 4px rgba(255, 222, 90, 0.16),
+        0 16px 30px -14px rgba(0, 8, 28, 0.9);
+    }
+  }
+}
+
+@keyframes dice-roll {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(200deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.dock-btn.is-rolling svg {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dice-roll 0.5s ease;
+  }
+}
+
+.dock-tip {
+  position: absolute;
+  right: calc(100% + 0.65rem);
+  top: 50%;
+  padding: 0.32rem 0.62rem;
+  border-radius: 0.5rem;
+  background: rgba(6, 28, 68, 0.96);
+  border: 1px solid rgba(255, 222, 120, 0.22);
+  color: var(--ivory);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .dock-btn:hover .dock-tip,
+  .dock-btn:focus-visible .dock-tip {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (hover: none) {
+  .dock-tip {
+    display: none;
+  }
+}
+
+/* 回到顶部：滚动后才能向上滚动时出现（原生 scroll-state 容器查询）
+   不支持时按钮始终可见（回退），保证功能不丢失 */
+#top-btn {
+  transition: opacity 0.3s ease, visibility 0.3s ease, translate 0.3s ease,
+    color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease,
+    transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@supports (container-type: scroll-state) {
+  html {
+    container-type: scroll-state;
+  }
+
+  #top-btn {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 10px;
+  }
+
+  /* 键盘聚焦时保持可见，避免焦点丢失在不可见元素上 */
+  .dock:has(#top-btn:focus-visible) #top-btn {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @container scroll-state(scrollable: top) {
+    #top-btn {
+      visibility: visible;
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   触控指针：放大关键目标
+   ========================================================================== */
+@media (pointer: coarse) {
+  .search-clear {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .dock-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 760px) {
+  .nav-track {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, transparent, #000 0.7rem, #000 calc(100% - 0.7rem), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 0.7rem, #000 calc(100% - 0.7rem), transparent);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .nav-list {
+    width: max-content;
+    justify-content: flex-start;
+    padding-inline: 0.35rem;
+  }
+
+  .nav-list a {
+    padding: 0.82rem 0.82rem 0.78rem;
+    font-size: 0.86rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 2.8rem;
+    padding-inline: 1rem;
+  }
+
+  .hero-sub {
+    letter-spacing: 0.045em;
+  }
+
+  .search-form {
+    height: 3.15rem;
+  }
+
+  .search-input {
+    font-size: 1rem;
+
+    /* 长句占位文案：仅占位符随视口缩小（输入字号保持 1rem，避免 iOS 聚焦自动放大） */
+    &::placeholder {
+      font-size: clamp(0.7rem, 3.55vw, 0.95rem);
+      letter-spacing: 0.01em;
+    }
+  }
+
+  main {
+    padding-inline: 1rem;
+  }
+
+  .category-desc {
+    margin-left: 1.55rem;
+  }
+
+  .link-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(6.4rem, 100%), 1fr));
+    gap: 0.55rem;
+  }
+
+  .link-card > a {
+    padding: 0.95rem 0.4rem 0.82rem;
+    gap: 0.52rem;
+  }
+
+  .card-medallion {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+
+  .card-icon {
+    width: 1.18rem;
+    height: 1.18rem;
+  }
+
+  .card-title {
+    font-size: 0.8rem;
+  }
+
+  .dock-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .footer-text {
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (hover: none) {
+  .search-kbd,
+  .hint-key {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   用户偏好：降低动效
+   默认已是静态视图；这里只关闭残余的位移动效，保留颜色 / 透明度过渡
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  .link-card:hover,
+  .link-card:active,
+  .link-card:hover .card-medallion,
+  .search-clear:hover,
+  .search-clear:active,
+  .dock-btn:hover,
+  .dock-btn:active {
+    transform: none;
+  }
+
+  .dock-tip {
+    transform: translate(0, -50%);
+  }
+}
+
+/* ==========================================================================
+   用户偏好：更高对比度
+   ========================================================================== */
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #dbe6fb;
+    --scrollbar-thumb: var(--flag-yellow);
+    --scrollbar-track: #000000;
+  }
+
+  .search-hint {
+    background: rgba(2, 14, 40, 0.92);
+    border-color: rgba(255, 226, 140, 0.55);
+  }
+
+  .search-input::placeholder {
+    color: #eef4ff;
+  }
+
+  .search-form {
+    border-color: rgba(255, 226, 140, 0.6);
+  }
+
+  .link-card {
+    border-color: rgba(255, 222, 120, 0.55);
+  }
+
+  .nav-bar {
+    border-bottom-color: rgba(255, 222, 120, 0.4);
+  }
+}
+
+/* ==========================================================================
+   强制颜色模式（Windows 高对比度等）
+   ========================================================================== */
+@media (forced-colors: active) {
+  .scroll-progress {
+    background: CanvasText;
+  }
+
+  .search-form:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .link-card:hover .card-medallion {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .dock-btn:hover {
+    border-color: Highlight;
+  }
+
+  .search-clear:hover {
+    border: 1px solid Highlight;
+  }
+}

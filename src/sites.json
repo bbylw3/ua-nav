@@ -1,0 +1,862 @@
+{
+  "site": {
+    "name": "WebNav Hub",
+    "lang": "zh-CN",
+    "title": "WebNav Hub",
+    "description": "WebNav Hub —— 乌克兰主题的个人导航站：夜空、麦浪与金色余晖之间，收拢 AI 搜索、社交媒体、实用工具、科技资讯、云存储与电子邮箱等常用站点。"
+  },
+  "categories": [
+    {
+      "id": "ai-search",
+      "title": "AI 搜索",
+      "desc": "向机器发问，与灵感对话。",
+      "sites": [
+        {
+          "title": "Google",
+          "href": "https://www.google.com",
+          "icon": "icon-brands-google"
+        },
+        {
+          "title": "无限制AI",
+          "href": "https://unlimitedai.chat/",
+          "icon": "icon-solid-pepper-hot"
+        },
+        {
+          "title": "openrouter",
+          "href": "https://openrouter.ai/",
+          "icon": "icon-brands-openid"
+        },
+        {
+          "title": "websim",
+          "href": "https://websim.ai/",
+          "icon": "icon-solid-magnifying-glass"
+        },
+        {
+          "title": "chatgpt",
+          "href": "https://chatgpt.com/",
+          "icon": "icon-brands-google"
+        },
+        {
+          "title": "傻豆包",
+          "href": "https://www.doubao.com/chat/",
+          "icon": "icon-solid-paw"
+        },
+        {
+          "title": "扣子空间",
+          "href": "https://space.coze.cn/",
+          "icon": "icon-solid-shuttle-space"
+        },
+        {
+          "title": "通义千问",
+          "href": "https://chat.qwen.ai/",
+          "icon": "icon-brands-rocketchat"
+        },
+        {
+          "title": "kimi",
+          "href": "https://kimi.moonshot.cn/",
+          "icon": "icon-regular-moon"
+        },
+        {
+          "title": "文心一言",
+          "href": "https://yiyan.baidu.com/",
+          "icon": "icon-solid-dumpster-fire"
+        },
+        {
+          "title": "腾讯元宝",
+          "href": "https://yuanbao.tencent.com/",
+          "icon": "icon-solid-robot"
+        },
+        {
+          "title": "minimax",
+          "href": "https://www.minimax.io/",
+          "icon": "icon-solid-minimize"
+        },
+        {
+          "title": "z.ai",
+          "href": "https://chat.z.ai/",
+          "icon": "icon-solid-z"
+        },
+        {
+          "title": "google AIstudio",
+          "href": "https://aistudio.google.com/",
+          "icon": "icon-solid-robot"
+        },
+        {
+          "title": "gemini",
+          "href": "https://gemini.google.com/",
+          "icon": "icon-brands-google-plus"
+        },
+        {
+          "title": "labs.google",
+          "href": "https://labs.google/fx/zh",
+          "icon": "icon-brands-google-plus"
+        },
+        {
+          "title": "jules.google",
+          "href": "https://jules.google.com/",
+          "icon": "icon-brands-google-plus"
+        },
+        {
+          "title": "copilot",
+          "href": "https://copilot.microsoft.com/",
+          "icon": "icon-brands-windows"
+        },
+        {
+          "title": "nvidia",
+          "href": "https://build.nvidia.com/",
+          "icon": "icon-solid-microchip"
+        },
+        {
+          "title": "claude",
+          "href": "https://claude.ai/",
+          "icon": "icon-solid-robot"
+        },
+        {
+          "title": "chutesai",
+          "href": "https://chat.chutes.ai/",
+          "icon": "icon-solid-robot"
+        },
+        {
+          "title": "mistral",
+          "href": "https://mistral.ai/",
+          "icon": "icon-solid-brain"
+        },
+        {
+          "title": "groq",
+          "href": "https://groq.com/",
+          "icon": "icon-solid-group-arrows-rotate"
+        },
+        {
+          "title": "medscape",
+          "href": "https://www.medscape.com/",
+          "icon": "icon-solid-stethoscope"
+        },
+        {
+          "title": "heck.ai",
+          "href": "https://heck.ai/",
+          "icon": "icon-brands-rocketchat"
+        },
+        {
+          "title": "问小白",
+          "href": "https://www.wenxiaobai.com/",
+          "icon": "icon-solid-mask"
+        },
+        {
+          "title": "chutes.ai",
+          "href": "https://chutes.ai/",
+          "icon": "icon-solid-chalkboard"
+        },
+        {
+          "title": "huggingface",
+          "href": "https://huggingface.co/",
+          "icon": "icon-solid-face-rolling-eyes"
+        },
+        {
+          "title": "lmarena",
+          "href": "https://lmarena.ai/",
+          "icon": "icon-solid-robot"
+        },
+        {
+          "title": "anyrouter",
+          "href": "https://anyrouter.top/",
+          "icon": "icon-solid-robot"
+        },
+        {
+          "title": "x.ai",
+          "href": "https://x.ai/",
+          "icon": "icon-brands-x-twitter"
+        },
+        {
+          "title": "pce计算",
+          "href": "https://ascvdpce.186404.xyz/",
+          "icon": "icon-solid-heart-pulse"
+        },
+        {
+          "title": "t3.chat",
+          "href": "https://t3.chat/",
+          "icon": "icon-brands-rocketchat"
+        },
+        {
+          "title": "v0",
+          "href": "https://v0.dev/",
+          "icon": "icon-solid-v"
+        },
+        {
+          "title": "deepseek",
+          "href": "https://www.deepseek.com/",
+          "icon": "icon-brands-rocketchat"
+        },
+        {
+          "title": "当贝AI",
+          "href": "https://ai.dangbei.com/",
+          "icon": "icon-brands-rocketchat"
+        },
+        {
+          "title": "genspark.ai",
+          "href": "https://www.genspark.ai/",
+          "icon": "icon-brands-rocketchat"
+        },
+        {
+          "title": "firebase.google",
+          "href": "https://firebase.google.com/",
+          "icon": "icon-solid-code-branch"
+        },
+        {
+          "title": "kiro.dev",
+          "href": "https://kiro.dev/",
+          "icon": "icon-brands-rocketchat"
+        },
+        {
+          "title": "sigmachat",
+          "href": "https://sigmabrowser.com/chat",
+          "icon": "icon-brands-rocketchat"
+        },
+        {
+          "title": "硅基流动",
+          "href": "https://siliconflow.cn/",
+          "icon": "icon-brands-confluence"
+        },
+        {
+          "title": "魔塔社区",
+          "href": "https://www.modelscope.cn/",
+          "icon": "icon-solid-code-branch"
+        },
+        {
+          "title": "readdy",
+          "href": "https://readdy.ai/",
+          "icon": "icon-solid-bolt"
+        },
+        {
+          "title": "bolt.new",
+          "href": "https://bolt.new/",
+          "icon": "icon-solid-bolt"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "title": "社交媒体",
+      "desc": "远方的人声，在此汇流。",
+      "sites": [
+        {
+          "title": "Facebook",
+          "href": "https://www.facebook.com",
+          "icon": "icon-brands-facebook"
+        },
+        {
+          "title": "Twitter",
+          "href": "https://x.com/",
+          "icon": "icon-brands-twitter"
+        },
+        {
+          "title": "推特视频下载",
+          "href": "https://twitterxz.com/",
+          "icon": "icon-brands-x-twitter"
+        },
+        {
+          "title": "Instagram",
+          "href": "https://www.instagram.com",
+          "icon": "icon-brands-instagram"
+        },
+        {
+          "title": "render",
+          "href": "https://render.com/",
+          "icon": "icon-solid-draw-polygon"
+        },
+        {
+          "title": "deno",
+          "href": "https://deno.com/deploy",
+          "icon": "icon-solid-d"
+        },
+        {
+          "title": "railway",
+          "href": "https://railway.com/",
+          "icon": "icon-solid-archway"
+        },
+        {
+          "title": "vercel",
+          "href": "https://vercel.com/",
+          "icon": "icon-solid-v"
+        },
+        {
+          "title": "netlify",
+          "href": "https://www.netlify.com/",
+          "icon": "icon-solid-n"
+        },
+        {
+          "title": "savefrom",
+          "href": "https://zh.savefrom.net/",
+          "icon": "icon-solid-share-from-square"
+        },
+        {
+          "title": "爆米花视频",
+          "href": "https://goingbus.com/",
+          "icon": "icon-solid-n"
+        },
+        {
+          "title": "Reddit",
+          "href": "https://www.reddit.com",
+          "icon": "icon-brands-reddit"
+        },
+        {
+          "title": "油管字幕下载",
+          "href": "https://www.downloadyoutubesubtitles.com/",
+          "icon": "icon-brands-youtube"
+        },
+        {
+          "title": "GitHub",
+          "href": "https://github.com/",
+          "icon": "icon-brands-github"
+        },
+        {
+          "title": "油管视频下载",
+          "href": "https://www.y2mate.com/",
+          "icon": "icon-solid-download"
+        },
+        {
+          "title": "视频下载",
+          "href": "https://youtube.iiilab.com/",
+          "icon": "icon-solid-download"
+        },
+        {
+          "title": "suno",
+          "href": "https://suno.com/",
+          "icon": "icon-solid-music"
+        },
+        {
+          "title": "电影导航",
+          "href": "https://mv.186404.xyz/",
+          "icon": "icon-solid-tv"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "实用工具",
+      "desc": "趁手的小工具，安静地待命。",
+      "sites": [
+        {
+          "title": "Google翻译",
+          "href": "https://translate.google.com",
+          "icon": "icon-solid-language"
+        },
+        {
+          "title": "短链",
+          "href": "https://d.186404.xyz/",
+          "icon": "icon-solid-link"
+        },
+        {
+          "title": "dynv6",
+          "href": "https://dynv6.com/",
+          "icon": "icon-solid-network-wired"
+        },
+        {
+          "title": "网速测试",
+          "href": "https://fast.com/",
+          "icon": "icon-solid-gauge-high"
+        },
+        {
+          "title": "Cloudns",
+          "href": "https://www.cloudns.net/",
+          "icon": "icon-solid-cloud"
+        },
+        {
+          "title": "Cloudflare",
+          "href": "https://www.cloudflare.com/zh-cn/",
+          "icon": "icon-solid-shield-halved"
+        },
+        {
+          "title": "一个朋友",
+          "href": "https://ygpy.net/",
+          "icon": "icon-solid-user-group"
+        },
+        {
+          "title": "谷歌笔记",
+          "href": "https://notebooklm.google/",
+          "icon": "icon-solid-book"
+        },
+        {
+          "title": "临时邮箱",
+          "href": "https://email.ml/",
+          "icon": "icon-solid-envelope"
+        },
+        {
+          "title": "A姐",
+          "href": "https://www.ahhhhfs.com/",
+          "icon": "icon-solid-blog"
+        },
+        {
+          "title": "IP查询",
+          "href": "https://ip.sb/",
+          "icon": "icon-solid-location-dot"
+        },
+        {
+          "title": "dns.he域名托管",
+          "href": "https://dns.he.net/",
+          "icon": "icon-solid-network-wired"
+        },
+        {
+          "title": "Site域名转发",
+          "href": "https://www.site.ac/",
+          "icon": "icon-solid-right-left"
+        },
+        {
+          "title": "Z-Library",
+          "href": "https://zh.go-to-library.sk/",
+          "icon": "icon-solid-book-open"
+        },
+        {
+          "title": "us.kg域名",
+          "href": "https://domain.digitalplat.org/",
+          "icon": "icon-solid-globe"
+        },
+        {
+          "title": "Spaceship廉价域名",
+          "href": "https://www.spaceship.com/zh/",
+          "icon": "icon-solid-rocket"
+        },
+        {
+          "title": "cursor",
+          "href": "https://www.cursor.com/",
+          "icon": "icon-solid-i-cursor"
+        },
+        {
+          "title": "FontAwesome图标",
+          "href": "https://fontawesome.com/",
+          "icon": "icon-solid-icons"
+        },
+        {
+          "title": "logosvg",
+          "href": "https://worldvectorlogo.com/",
+          "icon": "icon-regular-font-awesome"
+        },
+        {
+          "title": "ip清洁度查询",
+          "href": "https://scamalytics.com/",
+          "icon": "icon-solid-icons"
+        },
+        {
+          "title": "test-ipv6",
+          "href": "https://test-ipv6.com/",
+          "icon": "icon-solid-ethernet"
+        },
+        {
+          "title": "zone/ip",
+          "href": "https://html.zone/ip",
+          "icon": "icon-brands-sourcetree"
+        },
+        {
+          "title": "免费网络代理",
+          "href": "https://www.lumiproxy.com/zh-hans/online-proxy/proxysite/",
+          "icon": "icon-solid-unlock"
+        },
+        {
+          "title": "ipcheck",
+          "href": "https://ipcheck.ing/",
+          "icon": "icon-solid-location-dot"
+        },
+        {
+          "title": "定时任务cron-job",
+          "href": "https://console.cron-job.org/",
+          "icon": "icon-solid-ethernet"
+        },
+        {
+          "title": "uptimerobot",
+          "href": "https://uptimerobot.com/",
+          "icon": "icon-solid-location-dot"
+        },
+        {
+          "title": "forwardemail",
+          "href": "https://forwardemail.net/",
+          "icon": "icon-solid-envelopes-bulk"
+        },
+        {
+          "title": "improvmx",
+          "href": "https://improvmx.com/",
+          "icon": "icon-solid-envelopes-bulk"
+        },
+        {
+          "title": "github文件加速",
+          "href": "https://gb.w404.nyc.mn/",
+          "icon": "icon-brands-github"
+        },
+        {
+          "title": "hostryDNS域名托管",
+          "href": "https://hostry.com/",
+          "icon": "icon-solid-clock-rotate-left"
+        },
+        {
+          "title": "免费域名sitelutions",
+          "href": "https://www.sitelutions.com/",
+          "icon": "icon-solid-sitemap"
+        },
+        {
+          "title": "免费域名changeip",
+          "href": "https://www.changeip.com/",
+          "icon": "icon-solid-satellite-dish"
+        },
+        {
+          "title": "免费域名dnsexit",
+          "href": "https://dnsexit.com/",
+          "icon": "icon-solid-users"
+        },
+        {
+          "title": "免费域名gname",
+          "href": "https://www.gname.vip/",
+          "icon": "icon-solid-users"
+        },
+        {
+          "title": "DNS查找nslookup",
+          "href": "https://www.nslookup.io/",
+          "icon": "icon-solid-arrows-rotate"
+        },
+        {
+          "title": "ping0",
+          "href": "https://ping0.cc/",
+          "icon": "icon-solid-fingerprint"
+        },
+        {
+          "title": "L53免费域名",
+          "href": "https://customer.l53.net/",
+          "icon": "icon-solid-fingerprint"
+        },
+        {
+          "title": "PDF在线工具",
+          "href": "https://tools.pdf24.org/",
+          "icon": "icon-solid-file-pdf"
+        },
+        {
+          "title": "free-proxy",
+          "href": "http://free-proxy.cz/en/",
+          "icon": "icon-brands-internet-explorer"
+        },
+        {
+          "title": "在线代理croxyproxy",
+          "href": "https://www.croxyproxy.rocks/_zh/",
+          "icon": "icon-solid-unlock"
+        },
+        {
+          "title": "微信Markdown编辑器",
+          "href": "https://doocs.github.io/md/",
+          "icon": "icon-solid-pen-to-square"
+        },
+        {
+          "title": "proxysite",
+          "href": "https://www.proxysite.com/",
+          "icon": "icon-solid-unlock"
+        },
+        {
+          "title": "serv00",
+          "href": "https://www.serv00.com/",
+          "icon": "icon-solid-server"
+        },
+        {
+          "title": "hostuno",
+          "href": "https://www.hostuno.com/",
+          "icon": "icon-solid-server"
+        },
+        {
+          "title": "PicGo",
+          "href": "https://github.com/Molunerfinn/PicGo",
+          "icon": "icon-solid-cloud-arrow-up"
+        },
+        {
+          "title": "SM.MS",
+          "href": "https://smms.app/",
+          "icon": "icon-solid-image"
+        },
+        {
+          "title": "FreeImageHost",
+          "href": "https://freeimage.host/",
+          "icon": "icon-solid-photo-film"
+        },
+        {
+          "title": "cobalt",
+          "href": "https://cobalt.tools/",
+          "icon": "icon-brands-youtube"
+        },
+        {
+          "title": "Windsurf",
+          "href": "https://codeium.com/",
+          "icon": "icon-solid-code"
+        },
+        {
+          "title": "tinywow",
+          "href": "https://tinywow.com/",
+          "icon": "icon-brands-free-code-camp"
+        },
+        {
+          "title": "付费墙",
+          "href": "https://paywallbuster.com/",
+          "icon": "icon-solid-key"
+        },
+        {
+          "title": "PaywallHub",
+          "href": "https://g.186404.xyz/wallHub/",
+          "icon": "icon-solid-unlock"
+        },
+        {
+          "title": "fmhy",
+          "href": "https://fmhy.net/",
+          "icon": "icon-regular-folder-open"
+        },
+        {
+          "title": "remove",
+          "href": "https://www.remove.bg/",
+          "icon": "icon-solid-image-portrait"
+        },
+        {
+          "title": "picwish",
+          "href": "https://picwish.com/",
+          "icon": "icon-regular-image"
+        },
+        {
+          "title": "腾讯智影",
+          "href": "https://zenvideo.qq.com/",
+          "icon": "icon-solid-video"
+        },
+        {
+          "title": "免费域名HiDNS",
+          "href": "https://www.hidoha.net/",
+          "icon": "icon-solid-fingerprint"
+        },
+        {
+          "title": "pixabay",
+          "href": "https://pixabay.com/",
+          "icon": "icon-brands-pix"
+        },
+        {
+          "title": "InfinityFree",
+          "href": "https://www.infinityfree.com/",
+          "icon": "icon-solid-infinity"
+        },
+        {
+          "title": "anyvoice",
+          "href": "https://anyvoice.net/",
+          "icon": "icon-solid-microphone"
+        },
+        {
+          "title": "fish.audio",
+          "href": "https://fish.audio/",
+          "icon": "icon-solid-fish"
+        },
+        {
+          "title": "noizai",
+          "href": "https://noiz.ai/",
+          "icon": "icon-solid-circle-notch"
+        },
+        {
+          "title": "海螺Ai",
+          "href": "https://hailuoai.video/",
+          "icon": "icon-solid-file-audio"
+        },
+        {
+          "title": "desec免费域名",
+          "href": "https://desec.io/",
+          "icon": "icon-solid-anchor"
+        },
+        {
+          "title": "lovable网站生成",
+          "href": "https://lovable.dev/",
+          "icon": "icon-solid-shield-heart"
+        },
+        {
+          "title": "netlib免费域名",
+          "href": "https://www.netlib.re/",
+          "icon": "icon-solid-globe"
+        },
+        {
+          "title": "zone免费域名",
+          "href": "https://zone.id/",
+          "icon": "icon-solid-id-card-clip"
+        },
+        {
+          "title": "x10hosting免费托管",
+          "href": "https://x10hosting.com/",
+          "icon": "icon-solid-ghost"
+        },
+        {
+          "title": "nodeloc社区",
+          "href": "https://www.nodeloc.com/",
+          "icon": "icon-brands-hashnode"
+        },
+        {
+          "title": "same复制网站",
+          "href": "https://same.new/",
+          "icon": "icon-solid-copy"
+        },
+        {
+          "title": "claw容器",
+          "href": "https://claw.cloud/",
+          "icon": "icon-solid-cloud"
+        },
+        {
+          "title": "subeasy字幕",
+          "href": "https://www.subeasy.ai/zh-CN",
+          "icon": "icon-solid-closed-captioning"
+        },
+        {
+          "title": "知识卡片",
+          "href": "https://cardify.godsbee.com/",
+          "icon": "icon-solid-credit-card"
+        },
+        {
+          "title": "webhostmost网站托管",
+          "href": "https://www.webhostmost.com/",
+          "icon": "icon-solid-web-awesome"
+        },
+        {
+          "title": "腾讯edgeone",
+          "href": "https://edgeone.ai/",
+          "icon": "icon-solid-dice-one"
+        },
+        {
+          "title": "Stormkit",
+          "href": "https://www.stormkit.io/",
+          "icon": "icon-solid-cloud"
+        }
+      ]
+    },
+    {
+      "id": "tech-news",
+      "title": "科技资讯",
+      "desc": "听见技术世界的脉搏。",
+      "sites": [
+        {
+          "title": "TechCrunch",
+          "href": "https://www.techcrunch.com",
+          "icon": "icon-solid-newspaper"
+        },
+        {
+          "title": "Wired",
+          "href": "https://www.wired.com",
+          "icon": "icon-solid-bolt"
+        },
+        {
+          "title": "The Verge",
+          "href": "https://www.theverge.com",
+          "icon": "icon-solid-laptop"
+        },
+        {
+          "title": "Ars Technica",
+          "href": "https://arstechnica.com",
+          "icon": "icon-solid-rocket"
+        },
+        {
+          "title": "Engadget",
+          "href": "https://www.engadget.com",
+          "icon": "icon-solid-mobile-screen"
+        },
+        {
+          "title": "科技日报",
+          "href": "https://scitechdaily.com/",
+          "icon": "icon-solid-microscope"
+        },
+        {
+          "title": "TechRadar",
+          "href": "https://techradar.com",
+          "icon": "icon-solid-satellite"
+        },
+        {
+          "title": "科技博客",
+          "href": "https://b.186404.xyz/",
+          "icon": "icon-solid-blog"
+        },
+        {
+          "title": "cnbeta",
+          "href": "https://www.cnbeta.com.tw/",
+          "icon": "icon-solid-circle-info"
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "title": "云存储",
+      "desc": "把文件交给云端，随取随用。",
+      "sites": [
+        {
+          "title": "Dropbox",
+          "href": "https://www.dropbox.com",
+          "icon": "icon-brands-dropbox"
+        },
+        {
+          "title": "Google Drive",
+          "href": "https://drive.google.com",
+          "icon": "icon-brands-google-drive"
+        },
+        {
+          "title": "OneDrive",
+          "href": "https://onedrive.live.com",
+          "icon": "icon-brands-microsoft"
+        },
+        {
+          "title": "Box",
+          "href": "https://www.box.com",
+          "icon": "icon-solid-box"
+        },
+        {
+          "title": "MediaFire",
+          "href": "https://www.mediafire.com",
+          "icon": "icon-solid-file"
+        },
+        {
+          "title": "MEGA",
+          "href": "https://mega.nz",
+          "icon": "icon-solid-cloud-arrow-up"
+        },
+        {
+          "title": "PikPak",
+          "href": "https://mypikpak.com/",
+          "icon": "icon-solid-cloud"
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "title": "电子邮箱",
+      "desc": "一纸信笺，穿过山海抵达。",
+      "sites": [
+        {
+          "title": "Gmail",
+          "href": "https://mail.google.com",
+          "icon": "icon-solid-envelope"
+        },
+        {
+          "title": "Outlook",
+          "href": "https://outlook.live.com",
+          "icon": "icon-brands-microsoft"
+        },
+        {
+          "title": "cock邮箱",
+          "href": "https://cock.li/",
+          "icon": "icon-solid-envelope-open"
+        },
+        {
+          "title": "disroot邮箱",
+          "href": "https://disroot.org/",
+          "icon": "icon-solid-envelope-circle-check"
+        },
+        {
+          "title": "ProtonMail",
+          "href": "https://www.protonmail.com",
+          "icon": "icon-solid-shield-halved"
+        },
+        {
+          "title": "QQ邮箱",
+          "href": "https://mail.qq.com",
+          "icon": "icon-brands-qq"
+        },
+        {
+          "title": "librem邮箱",
+          "href": "https://librem.one/",
+          "icon": "icon-solid-at"
+        },
+        {
+          "title": "临时教育邮箱",
+          "href": "https://edumail.su/",
+          "icon": "icon-solid-envelopes-bulk"
+        }
+      ]
+    }
+  ]
+}
