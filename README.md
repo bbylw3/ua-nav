@@ -34,7 +34,7 @@
 - **悬停效果**: 链接卡片具有优雅的悬停动画效果
 
 ### 📂 内容分类
-- **AI搜索** (40+ 工具): ChatGPT、Claude、Gemini、通义千问等AI平台
+- **Ai搜索** (55+ 工具): ChatGPT、Claude、Gemini、通义千问等AI平台
 - **社交媒体**: Facebook、Twitter、Instagram、GitHub等社交平台
 - **实用工具**: 翻译、短链、网速测试、域名管理等实用工具
 - **科技资讯**: TechCrunch、The Verge、Ars Technica等科技媒体
@@ -275,7 +275,7 @@ An elegant personal navigation website designed with Ukrainian flag color theme,
 - **Hover Effects**: Link cards have elegant hover animation effects
 
 ### 📂 Content Categories
-- **AI Search** (40+ tools): ChatGPT, Claude, Gemini, Tongyi Qianwen and other AI platforms
+- **AI Search** (55+ tools): ChatGPT, Claude, Gemini, Tongyi Qianwen and other AI platforms
 - **Social Media**: Facebook, Twitter, Instagram, GitHub and other social platforms
 - **Utility Tools**: Translation, short links, network speed testing, domain management and other practical tools
 - **Tech News**: TechCrunch, The Verge, Ars Technica and other technology media
@@ -516,7 +516,7 @@ If you have any questions or suggestions, please contact us through:
 - **Ефекти наведення**: Картки посилань мають елегантні анімаційні ефекти наведення
 
 ### 📂 Категорії вмісту
-- **AI-пошук** (40+ інструментів): ChatGPT, Claude, Gemini, Tongyi Qianwen та інші AI-платформи
+- **AI-пошук** (55+ інструментів): ChatGPT, Claude, Gemini, Tongyi Qianwen та інші AI-платформи
 - **Соціальні мережі**: Facebook, Twitter, Instagram, GitHub та інші соціальні платформи
 - **Утиліти**: Переклад, короткі посилання, тестування швидкості мережі, управління доменами та інші практичні інструменти
 - **Технологічні новини**: TechCrunch, The Verge, Ars Technica та інші технологічні ЗМІ

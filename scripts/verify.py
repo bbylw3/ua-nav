@@ -170,7 +170,7 @@ async def main():
         check(base["placeholder"] == "Stand with Ukraine. Stand for freedom.", "search placeholder matches slogan", str(base["placeholder"]))
         check(base["favHasBlue"] and base["favHasYellow"], "favicon is the blue-and-yellow Ukrainian flag SVG")
         check(not base["eyebrow"], "no top eyebrow element")
-        check(base["tc"] == ["AI 搜索"] and base["ac"] == ["AI 搜索"], "initial scrollspy active link & aria-current at top", str(base["tc"]))
+        check(base["tc"] == ["Ai搜索"] and base["ac"] == ["Ai搜索"], "initial scrollspy active link & aria-current at top", str(base["tc"]))
         check(base["beforeDisplay"] == "block" and base["beforeOpacity"] == "1", "anchor-positioned underline visible")
         check(abs(base["beforeW"] - base["linkW"]) <= 2, "underline spans active link width", f'{base["beforeW"]} vs {base["linkW"]}')
         check(base["cardAnim"] == "card-enter" and base["cardTl"] == "view()", "cards use view() entry animation")
@@ -178,7 +178,7 @@ async def main():
         check(base["topBtnVisTop"] == "hidden", "top button hidden before scrolling (scroll-state)")
         check(base["progressDisplay"] == "block" and base["progressAnim"] == "grow-progress", "scroll-driven progress bar active")
         check(len(base["fonts"]) == 2 and all("loaded" in f for f in base["fonts"]), "embedded woff2 fonts loaded")
-        check(base["cards"] == 162 and base["h3s"] == 162, "162 cards with h3 titles")
+        check(base["cards"] == 198 and base["h3s"] == 198, "198 cards with h3 titles")
         check(base["overflowX"] == 0, "no horizontal overflow at 1440")
         check(not logs, "no console errors / warnings on load", str(logs[:3]))
 
@@ -242,7 +242,7 @@ async def main():
           return {total: ops.length, full: ops.filter(o => o >= 0.99).length, min: Math.min(...ops),
                   withIsIn: document.querySelectorAll('.link-card.is-in').length};
         }""")
-        check(vis["full"] == 162, "all 162 cards fully revealed after scrolling (view() timeline)", str(vis))
+        check(vis["full"] == 198, "all 198 cards fully revealed after scrolling (view() timeline)", str(vis))
         check(vis["withIsIn"] == 0, "IO fallback classes not used in native mode")
 
         # ---- keyboard shortcut '/' & typing search ----
@@ -268,7 +268,7 @@ async def main():
           };
         }""")
         print("search github:", s1)
-        check(0 < s1["visible"] < 162, "search filters cards", str(s1["visible"]))
+        check(0 < s1["visible"] < 198, "search filters cards", str(s1["visible"]))
         check(s1["hint"].startswith("已筛选出 ") and s1["hintB"] == str(s1["visible"]), "hint rebuilt with DOM nodes & live count")
         check(s1["hintActive"] and not s1["clearHidden"] and s1["kbdHidden"], "search chrome toggles properly")
         check(s1["status"] == "", "live region waits (debounced) while typing", repr(s1["status"]))
@@ -307,7 +307,7 @@ async def main():
           clearHidden: document.getElementById('search-clear').hidden,
           focused: document.activeElement === document.getElementById('site-search'),
         })""")
-        check(s2["val"] == "" and s2["visible"] == 162 and s2["sections"] == 6, "Escape restores all 162 cards / 6 sections", str(s2))
+        check(s2["val"] == "" and s2["visible"] == 198 and s2["sections"] == 6, "Escape restores all 198 cards / 6 sections", str(s2))
         check("支持名称、域名与分类" in s2["hint"] and s2["clearHidden"], "default hint content restored", s2["hint"])
         check(s2["status"] == "", "status cleared after search reset", repr(s2["status"]))
 
@@ -324,7 +324,7 @@ async def main():
         await page.click("#search-clear")
         await page.wait_for_timeout(120)
         s4 = await page.evaluate("({val: document.getElementById('site-search').value, vis: [...document.querySelectorAll('.link-card')].filter(c => !c.hidden).length, focus: document.activeElement === document.getElementById('site-search')})")
-        check(s4["val"] == "" and s4["vis"] == 162 and s4["focus"], "clear button clears, restores, refocuses input", str(s4))
+        check(s4["val"] == "" and s4["vis"] == 198 and s4["focus"], "clear button clears, restores, refocuses input", str(s4))
         # Ctrl+K
         await page.keyboard.press("Escape")
         await page.keyboard.press("Control+k")
@@ -484,7 +484,7 @@ async def main():
         await p5.goto(URL, wait_until="load")
         await p5.wait_for_timeout(300)
         count = await p5.locator(".link-card").count()
-        check(count == 162, "no-JS: all 162 cards still in DOM", str(count))
+        check(count == 198, "no-JS: all 198 cards still in DOM", str(count))
         try:
             nj = await p5.evaluate("""() => ({
               vis: [...document.querySelectorAll('.link-card')].filter(c => parseFloat(getComputedStyle(c).opacity) >= 0.99 && getComputedStyle(c).display !== 'none').length,
@@ -502,7 +502,7 @@ async def main():
             await p5.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
             await p5.wait_for_timeout(500)
             nj2 = await p5.evaluate("[...document.querySelectorAll('.link-card')].filter(c => parseFloat(getComputedStyle(c).opacity) >= 0.99).length")
-            check(nj2 == 162, "no-JS: scrolling reveals all cards via CSS view() timeline", str(nj2))
+            check(nj2 == 198, "no-JS: scrolling reveals all cards via CSS view() timeline", str(nj2))
         except Exception as exc:  # evaluate may be unavailable when page JS is disabled
             print("note: no-JS computed-style probe skipped:", exc)
         await c5.close()

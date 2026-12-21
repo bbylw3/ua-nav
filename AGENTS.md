@@ -5,14 +5,14 @@
 ## 1. 设计红线（必须遵守，不要“优化”掉）
 
 1. **乌克兰经典蓝黄配色**：旗蓝 `#0057B7`、旗黄 `#FFD700` 是全局主色（`--flag-blue` / `--flag-yellow`）。视觉母题是「Ніч над степом / 草原夜色」——第聂伯河夏夜的天蓝、星空、落日余晖、丘陵剪影、金色麦田、麦穗与刺绣纹样。**不要**退回纯深蓝极光风，也不要把配色做成暗沉无层次的蓝黑。
-2. **不显示站点数量**：页面静态内容里不出现“共 N 个站点”“162”等计数徽章/角标/副标题；只有搜索过滤时的动态提示（“已筛选出 N 个站点”）和 `aria-live` 播报可以含数字。
+2. **不显示站点数量**：页面静态内容里不出现“共 N 个站点”“198”等计数徽章/角标/副标题；只有搜索过滤时的动态提示（“已筛选出 N 个站点”）和 `aria-live` 播报可以含数字。
 3. **首屏不摆国旗**：hero 区域不要放国旗图片、国旗 emoji（🇺🇦）、`flag-ua` 类装饰或类似“低智”直白符号；乌克兰主题靠配色、星空、麦田、刺绣与文案表达。唯一的国旗具象是 **favicon**。
 4. **favicon 固定为乌克兰国旗**：`src/favicon.svg` 上蓝 `#0057B7` 下黄 `#FFD700`，64×64 圆角；build/check 都会校验这两个色值。
 5. **无顶部眉题**：不要加回 `WEBNAV · 个人导航` 之类的 eyebrow/kicker（`.hero-eyebrow`）；页面直接从主标题开始。
 6. **搜索框占位文案固定**：`Stand with Ukraine. Stand for freedom.`（一字不改，`src/template.html`）。输入框实际字号 ≥16px（防 iOS 聚焦自动缩放），移动端只调整 placeholder 字号。
 7. **保留页脚**：右对齐的“荣耀属于乌克兰”文本（`.footer-em`）与刺绣纹样带（`.vyshyvanka` / `#icon-vyshyvanka`）不能删。
 8. **中文界面**：`<html lang="zh-CN">`；站点标题、分类名、提示、空态均为中文（站点品牌名除外）。
-9. **数据基线**：6 个分类、162 个站点是当前内容基线。除非用户明确要求增删，不要改动站点清单、顺序、链接或图标；分类 id / 标题 / 描述改动需同步 `README.md` 与本文件中的数字。
+9. **数据基线**：6 个分类、198 个站点（与 bbylw/p 的 index.html 清单对齐）是当前内容基线。除非用户明确要求增删，不要改动站点清单、顺序、链接或图标；分类 id / 标题 / 描述改动需同步 `README.md` 与本文件中的数字。
 10. **单文件、零外链**：`index.html` 必须自包含（CSS/JS/SVG/字体全部内联）。不得引入外部字体、CDN 脚本、外链图片或统计/追踪代码；CSP meta 保持 `default-src 'none'`。
 11. **安全与脚本约定**：不使用 `innerHTML`（用 `createElement`/`textContent`/`replaceChildren` 等 DOM API）；不引入框架、不引入第三方 Python 包构建（`scripts/build.py`、`scripts/check.py` 只用标准库；`verify.py` 额外需要 playwright）。
 12. **渐进增强与动效降级**：无 JS 时页面必须仍可读、可点、可滚动浏览（搜索过滤除外）；`prefers-reduced-motion` / `prefers-contrast` / `forced-colors` 逐项处理，**禁止**用全局 `animation-duration: 0.01ms` 一刀切。
@@ -31,7 +31,7 @@ src/fonts/*.woff2 ──┘
 
 | 文件 | 作用 | 备注 |
 | --- | --- | --- |
-| `src/sites.json` | 站点信息 + 6 分类与 162 站点 | 唯一数据源；`icon` 不带 `#`，形如 `icon-brands-google` |
+| `src/sites.json` | 站点信息 + 6 分类与 198 站点 | 唯一数据源；`icon` 不带 `#`，形如 `icon-brands-google` |
 | `src/template.html` | 页面骨架 | 6 个占位符各恰好一次：`{{CSS}}` `{{FAVICON}}` `{{NAV_ITEMS}}` `{{SECTIONS}}` `{{SPRITE}}` `{{JS}}` |
 | `src/style.css` | 全部样式 | Tier1 字面色板 + Tier2 语义 token；组件样式；降级/媒体查询 |
 | `src/app.js` | 全部交互 | 原生 ES module，内联到 `<script type="module">` |
@@ -39,7 +39,7 @@ src/fonts/*.woff2 ──┘
 | `src/favicon.svg` | 国旗 favicon | build 时 URL-encode 成 `data:image/svg+xml,…` |
 | `src/fonts/` | 子集化 woff2 + `OFL.txt` | build 时 base64 内嵌为两条 `@font-face`（normal / italic，600） |
 
-**构建规则**：同一输入必须得到字节一致的 `index.html`。`build.py` 会校验 6 分类 / 162 站点、分类 id、`href` 必须以 `http(s)://` 开头、`icon` 必须在 sprite 中存在、favicon 含国旗双色、占位符恰好一次且无残留。修改后 `index.html` 的 sha256 会变化，这是正常的；不要试图凑旧哈希。
+**构建规则**：同一输入必须得到字节一致的 `index.html`。`build.py` 会校验 6 分类 / 198 站点、分类 id、`href` 必须以 `http(s)://` 开头、`icon` 必须在 sprite 中存在、favicon 含国旗双色、占位符恰好一次且无残留。修改后 `index.html` 的 sha256 会变化，这是正常的；不要试图凑旧哈希。
 
 **注意 `sites.json` 的 `site.description`**：`build.py` 用它覆盖 `template.html` 中 `<meta name="description">` 的内容（保持文案单一来源）。要改页面描述就改 JSON。
 
@@ -49,7 +49,7 @@ src/fonts/*.woff2 ──┘
 1. 编辑 `src/sites.json` 的 `categories[].sites[]`：`{ "title": "显示名", "href": "https://…", "icon": "icon-xxx" }`，顺序即页面与搜索顺序。
 2. 若用了新图标：在 `src/sprite.svg` 末尾（`</svg>` 前）添加 `<symbol id="icon-xxx" viewBox="…">…</symbol>`。Font Awesome Free 7.3.1 图标可直接内联（保留顶部 CC BY 4.0 注释）；手绘图标建议 24×24、`fill="currentColor"` / `stroke="currentColor"`。
 3. 运行 `python3 scripts/build.py`。
-4. 如用户明确要求改变站点总数，需同步修改 `scripts/build.py` 的 `EXPECTED_CATEGORIES` / `EXPECTED_SITES` 以及 `scripts/check.py`、`scripts/verify.py`、`README.md`、本文件中硬编码的数字与断言（`check.py` 的 `162` 多处、`verify.py` 的 162/163 等）。
+4. 如用户明确要求改变站点总数，需同步修改 `scripts/build.py` 的 `EXPECTED_CATEGORIES` / `EXPECTED_SITES` 以及 `scripts/check.py`、`scripts/verify.py`、`README.md`、本文件中硬编码的数字与断言（`check.py` 的 `198` 多处、`verify.py` 的 198/199 等）。
 
 ### 改分类标题 / 描述 / 顺序 / id
 - 全部在 `src/sites.json`：`id`（URL 安全 slug，锚点 `#id`）、`title`、`desc`。导航、分类标题 `id="{id}-title"`、描述 `id="{id}-desc"` 由 build 自动生成。
@@ -87,7 +87,7 @@ python3 scripts/verify.py    # Chromium 运行时验证，结尾必须是 RESULT
 
 - `check.py` 首先重算构建并与仓库内 `index.html` 比对——如果失败且提示不同步，先运行 `build.py`。
 - `check.py` 检查内容：模板占位符、数据与渲染顺序、分类 aria 关联、id 唯一、`<use>` 解析、全部设计红线、CSP/自包含、heading 大纲、a11y 结构、CSS 能力与回退清单、reduced-motion 规则、HTML 标签平衡、woff2 魔数。
-- `verify.py` 依赖 `playwright` 与本机 Chromium（默认 `/usr/local/bin/chromium`，可用 `CHROME_PATH` 覆盖）。覆盖：桌面 1440 初始状态/现代特性支持/字体内嵌加载、scroll-state 吸顶与回顶按钮、锚点跳转落点、scrollspy + `aria-current` + 锚点下划线、162 张卡片滚动显现、键盘搜索全流程（`/`、过滤、去抖播报、IME、Enter 新标签、Esc 恢复、空态、清除按钮、Ctrl+K）、过滤时高亮一致性、悬停聚光/徽章/标题变金、随机按钮弹窗与掷骰清理、回到顶部、6 个宽度（1280/1024/768/390/360/320）列数与无横向溢出、移动端导航自动居中、reduced-motion 全套、无 JS 场景、控制台零报错/警告。
+- `verify.py` 依赖 `playwright` 与本机 Chromium（默认 `/usr/local/bin/chromium`，可用 `CHROME_PATH` 覆盖）。覆盖：桌面 1440 初始状态/现代特性支持/字体内嵌加载、scroll-state 吸顶与回顶按钮、锚点跳转落点、scrollspy + `aria-current` + 锚点下划线、198 张卡片滚动显现、键盘搜索全流程（`/`、过滤、去抖播报、IME、Enter 新标签、Esc 恢复、空态、清除按钮、Ctrl+K）、过滤时高亮一致性、悬停聚光/徽章/标题变金、随机按钮弹窗与掷骰清理、回到顶部、6 个宽度（1280/1024/768/390/360/320）列数与无横向溢出、移动端导航自动居中、reduced-motion 全套、无 JS 场景、控制台零报错/警告。
 - `verify.py` 中“随机按钮 / Enter 打开外链新标签页”受网络影响偶发抖动：先重跑确认；若是真实回归再修代码，不要靠删断言过关。
 - 不要提交临时截图、调试输出或未使用的旧文件；`verify.py` 不应残留 DEBUG 打印。
 
@@ -101,7 +101,7 @@ python3 scripts/verify.py    # Chromium 运行时验证，结尾必须是 RESULT
 | `.icon-sprite` 给尺寸 | **禁止** | 旧版曾出现 300×150 占位框；必须零占位（`inline-size: 0; block-size: 0; overflow: hidden; position: absolute` 等） |
 | 全局 `animation-duration: 0.01ms` | **禁止** | 一刀切破坏滚动驱动动画与交互动画；只做针对性 `prefers-reduced-motion` 覆盖 |
 | `innerHTML` | **禁止** | 安全与 CSP 约定；全部 DOM API 重建 |
-| 卡片标题用 `span`/`div` | **禁止** | 必须是 `<h3 class="card-title">`（1×h1 / 6×h2 / 163×h3，含空态一个 h3） |
+| 卡片标题用 `span`/`div` | **禁止** | 必须是 `<h3 class="card-title">`（1×h1 / 6×h2 / 199×h3，含空态一个 h3） |
 | `src/sprite.svg` 重新缩进 | 谨慎 | 该文件**原样内嵌**，重排缩进会引发整段产物 diff；功能不受影响，但改完必须重跑全部校验 |
 | 手改 `index.html` | **禁止** | `check.py` 会重算构建并比对，手改必被抓出；所有改动落 `src/` 再构建 |
 | 顶部眉题 / 站点数量 / 国旗装饰 | **禁止** | 见第 1 节红线（用户明确否决过） |

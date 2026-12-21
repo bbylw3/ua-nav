@@ -44,10 +44,10 @@ def check(cond, msg):
 generated = builder.build()
 check(generated == doc, "index.html is in sync with src/ (run `python3 scripts/build.py` if this fails)")
 
-# 1. 站点数据：6 分类 / 162 站点，产物与 src/sites.json 完全一致
+# 1. 站点数据：6 分类 / 198 站点，产物与 src/sites.json 完全一致
 cats = data["categories"]
 check(len(cats) == 6, f"src/sites.json has 6 categories (got {len(cats)})")
-check(sum(len(c["sites"]) for c in cats) == 162, "src/sites.json has 162 sites")
+check(sum(len(c["sites"]) for c in cats) == 198, "src/sites.json has 198 sites")
 check(all(c["id"] == re.sub(r"\s+", "-", c["title"]) or re.match(r"^[a-z0-9-]+$", c["id"]) for c in cats), "category ids are url-safe slugs")
 expected_cards = [(s["href"], s["icon"], s["title"]) for c in cats for s in c["sites"]]
 new_cards = re.findall(
@@ -57,7 +57,7 @@ new_cards = re.findall(
     doc,
     re.S,
 )
-check(len(new_cards) == 162, f"rendered cards = {len(new_cards)}")
+check(len(new_cards) == 198, f"rendered cards = {len(new_cards)}")
 check([list(c) for c in new_cards] == [list(c) for c in expected_cards], "card href / icon / title match src/sites.json in order")
 check(len(re.findall(r'<section class="category"', doc)) == 6, "6 category sections")
 check(len(re.findall(r'<section class="category"[^>]*tabindex="-1"', doc)) == 6, "sections focusable targets (tabindex=-1)")
@@ -120,15 +120,15 @@ template = (SRC / "template.html").read_text(encoding="utf-8")
 check(all(template.count(p) == 1 for p in ("{{CSS}}", "{{FAVICON}}", "{{NAV_ITEMS}}", "{{SECTIONS}}", "{{SPRITE}}", "{{JS}}")), "template has each placeholder exactly once")
 
 # 5. 语义 / 可访问性结构
-check(doc.count("<h1") == 1 and doc.count("<h2") == 6 and doc.count("<h3") == 163, "heading outline: 1 h1 / 6 h2 / 163 h3 (162 cards + empty state)")
+check(doc.count("<h1") == 1 and doc.count("<h2") == 6 and doc.count("<h3") == 199, "heading outline: 1 h1 / 6 h2 / 199 h3 (198 cards + empty state)")
 check(doc.count("aria-labelledby=") == 6 and doc.count("aria-describedby=") >= 7, "sections labelled + input described")
 check('id="search-status"' in doc and 'role="status"' in doc and 'aria-live="polite"' in doc, "debounced live region present")
 check('enterkeyhint="search"' in doc and 'autocapitalize="off"' in doc, "search input hints")
 check(doc.count('aria-current="location"') == 0, "aria-current injected at runtime only")
 check(doc.count('aria-label=') >= 5, "icon-only controls labelled")
 check('class="skip-link"' in doc and 'href="#main"' in doc, "skip link")
-check(doc.count('target="_blank" rel="noopener noreferrer"') == 162, "162 card links use target=_blank rel=noopener noreferrer")
-check(doc.count('class="visually-hidden">（在新标签页打开）</span>') == 162, "each card announces new-tab behaviour")
+check(doc.count('target="_blank" rel="noopener noreferrer"') == 198, "198 card links use target=_blank rel=noopener noreferrer")
+check(doc.count('class="visually-hidden">（在新标签页打开）</span>') == 198, "each card announces new-tab behaviour")
 
 # 6. modern-web-guidance 应用点（CSS 能力需带降级）
 for snippet, label in [

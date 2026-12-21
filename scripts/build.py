@@ -31,7 +31,7 @@ SRC = ROOT / "src"
 OUT = ROOT / "index.html"
 
 EXPECTED_CATEGORIES = 6
-EXPECTED_SITES = 162
+EXPECTED_SITES = 198
 
 FONTS = [
     ("normal", "cormorant-600.woff2"),
