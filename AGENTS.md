@@ -35,7 +35,7 @@ src/fonts/*.woff2 ──┘
 | `src/template.html` | 页面骨架 | 6 个占位符各恰好一次：`{{CSS}}` `{{FAVICON}}` `{{NAV_ITEMS}}` `{{SECTIONS}}` `{{SPRITE}}` `{{JS}}` |
 | `src/style.css` | 全部样式 | Tier1 字面色板 + Tier2 语义 token；组件样式；降级/媒体查询 |
 | `src/app.js` | 全部交互 | 原生 ES module，内联到 `<script type="module">` |
-| `src/sprite.svg` | SVG 图标 sprite | 以输出所需缩进**原样内嵌**（`{{SPRITE}}` 在模板中顶格）；含 Font Awesome Free 6.7.2（CC BY 4.0）与手绘符号 |
+| `src/sprite.svg` | SVG 图标 sprite | 以输出所需缩进**原样内嵌**（`{{SPRITE}}` 在模板中顶格）；含 Font Awesome Free 7.3.1（CC BY 4.0）与手绘符号 |
 | `src/favicon.svg` | 国旗 favicon | build 时 URL-encode 成 `data:image/svg+xml,…` |
 | `src/fonts/` | 子集化 woff2 + `OFL.txt` | build 时 base64 内嵌为两条 `@font-face`（normal / italic，600） |
 
@@ -47,7 +47,7 @@ src/fonts/*.woff2 ──┘
 
 ### 增 / 删 / 改站点
 1. 编辑 `src/sites.json` 的 `categories[].sites[]`：`{ "title": "显示名", "href": "https://…", "icon": "icon-xxx" }`，顺序即页面与搜索顺序。
-2. 若用了新图标：在 `src/sprite.svg` 末尾（`</svg>` 前）添加 `<symbol id="icon-xxx" viewBox="…">…</symbol>`。Font Awesome Free 6.7.2 图标可直接内联（保留顶部 CC BY 4.0 注释）；手绘图标建议 24×24、`fill="currentColor"` / `stroke="currentColor"`。
+2. 若用了新图标：在 `src/sprite.svg` 末尾（`</svg>` 前）添加 `<symbol id="icon-xxx" viewBox="…">…</symbol>`。Font Awesome Free 7.3.1 图标可直接内联（保留顶部 CC BY 4.0 注释）；手绘图标建议 24×24、`fill="currentColor"` / `stroke="currentColor"`。
 3. 运行 `python3 scripts/build.py`。
 4. 如用户明确要求改变站点总数，需同步修改 `scripts/build.py` 的 `EXPECTED_CATEGORIES` / `EXPECTED_SITES` 以及 `scripts/check.py`、`scripts/verify.py`、`README.md`、本文件中硬编码的数字与断言（`check.py` 的 `162` 多处、`verify.py` 的 162/163 等）。
 

@@ -61,7 +61,7 @@ python3 scripts/verify.py    # 运行时验证：需要 playwright + Chromium（
 ## 许可证与致谢
 
 - 站点代码：[MIT](LICENSE)
-- 图标：[Font Awesome Free 6.7.2](https://fontawesome.com/)（图标 CC BY 4.0，见 `src/sprite.svg` 顶部注释）
+- 图标：[Font Awesome Free 7.3.1](https://fontawesome.com/)（图标 CC BY 4.0，见 `src/sprite.svg` 顶部注释）
 - 字体：Cormorant Garamond（SIL Open Font License 1.1，见 `src/fonts/OFL.txt`）
 
 > 给 AI 维护者：动手前请先读 [`AGENTS.md`](AGENTS.md)——其中记录了设计红线、数据流、校验流程与已否决的方案。
