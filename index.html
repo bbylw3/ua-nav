@@ -1342,6 +1342,12 @@
 
       .search-input {
         font-size: 1rem;
+
+        /* 长句占位文案：仅占位符随视口缩小（输入字号保持 1rem，避免 iOS 聚焦自动放大） */
+        &::placeholder {
+          font-size: clamp(0.7rem, 3.55vw, 0.95rem);
+          letter-spacing: 0.01em;
+        }
       }
 
       main {
@@ -1567,7 +1573,7 @@
         <form class="search-form" id="search-form" autocomplete="off">
           <svg class="search-icon" aria-hidden="true" focusable="false"><use href="#icon-solid-magnifying-glass"></use></svg>
           <label class="visually-hidden" for="site-search">搜索站点</label>
-          <input class="search-input" id="site-search" name="q" type="search" placeholder="搜索站点名称或域名…" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="search" aria-describedby="search-hint" />
+          <input class="search-input" id="site-search" name="q" type="search" placeholder="Stand with Ukraine. Stand for freedom." spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="search" aria-describedby="search-hint" />
           <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
           <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden>
             <svg aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
