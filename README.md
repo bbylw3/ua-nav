@@ -19,7 +19,7 @@
 
 ## 🌟 项目特色
 
-- **🇺🇦 乌克兰主题**: 采用乌克兰国旗的经典蓝色(#005BBB)和黄色(#F5C84C)色彩
+- **🇺🇦 乌克兰主题**: 采用乌克兰国旗的经典蓝色（#0057B7）和黄色（#FFD700），化作第聂伯河夏夜的星空、金色麦田与刺绣纹样
 - **📱 响应式设计**: 完美适配桌面、平板和移动设备
 - **🎨 现代化UI**: 简洁优雅的界面设计，优秀的用户体验
 - **⚡ 快速导航**: 平滑滚动和智能导航功能
@@ -45,9 +45,10 @@
 
 - **前端框架**: 纯HTML5 + CSS3 + JavaScript
 - **样式方案**: CSS变量 + `@layer` + `clamp()` + 容器查询
-- **图标**: Font Awesome Free 6.7.2（内联 SVG Sprite，无外部请求）
+- **图标**: Font Awesome Free 7.3.1（内联 SVG Sprite，无外部请求）
 - **响应式布局**: CSS Grid（自适应 `auto-fill`）+ Flexbox
 - **动画效果**: CSS Transitions + 滚动驱动动画（遵循 `prefers-reduced-motion`）
+- **维护方式**: `src/` 分源维护 + Python 标准库脚本确定性构建单文件 `index.html`（见 [`AGENTS.md`](AGENTS.md)）
 
 ## 🚀 快速开始
 
@@ -59,8 +60,8 @@
 
 1. **克隆项目**
    ```bash
-   git clone https://github.com/your-username/webnav-hub.git
-   cd webnav-hub
+   git clone https://github.com/bbylw3/ua-nav.git
+   cd ua-nav
    ```
 
 2. **本地运行**
@@ -78,21 +79,44 @@
 3. **访问网站**
    打开浏览器访问 `http://localhost:8000` 或直接打开 `index.html` 文件
 
+### 修改站点与重新构建
+
+`index.html` 是构建产物，请修改 `src/` 下的源码后重新生成：
+
+1. **站点清单**：编辑 `src/sites.json` 中的 `categories[].sites[]`（`title` / `href` / `icon`）
+2. **重新构建**：`python3 scripts/build.py` 生成新的 `index.html`
+3. **回归检查**：`python3 scripts/check.py`（静态）与 `python3 scripts/verify.py`（需要 Playwright + Chromium）
+
+样式、交互、模板、图标、字体分别在 `src/style.css`、`src/app.js`、`src/template.html`、`src/sprite.svg`、`src/fonts/` 中维护；给 AI 维护者的完整约定见 [`AGENTS.md`](AGENTS.md)。
+
 ## 📁 项目结构
 
 ```
-webnav-hub/
-├── index.html          # 主页面文件
-├── README.md           # 项目说明文档
-└── assets/             # 静态资源目录 (如有)
+ua-nav/
+├── index.html              # 构建产物（唯一部署文件，由 scripts/build.py 生成）
+├── src/
+│   ├── sites.json          # 站点数据（唯一数据源）
+│   ├── template.html       # 页面骨架
+│   ├── style.css           # 样式
+│   ├── app.js              # 交互脚本
+│   ├── sprite.svg          # 内联 SVG 图标 sprite
+│   ├── favicon.svg         # 乌克兰国旗 favicon
+│   └── fonts/              # 子集化 Cormorant Garamond 字体 + OFL 许可证
+├── scripts/
+│   ├── build.py            # 生成 index.html
+│   ├── check.py            # 静态回归检查
+│   └── verify.py           # 浏览器运行时验证
+├── AGENTS.md               # AI 维护指南
+├── LICENSE
+└── README.md
 ```
 
 ## 🎨 设计理念
 
 ### 色彩系统
-- **主色调**: 乌克兰蓝色 (#005BBB) - 象征天空与海洋
-- **辅助色**: 乌克兰黄色 (#F5C84C) - 象征阳光与麦田
-- **背景色**: 深色系 (#0A111F, #111B2E) - 提供舒适的阅读体验
+- **主题色**: 乌克兰旗蓝 (#0057B7) 与旗黄 (#FFD700) —— 第聂伯河夏夜的天蓝与金色麦田
+- **夜空底色**: 深蓝层次 (#021029, #041736, #062150) - 提供舒适沉浸的阅读体验
+- **点缀色**: 麦金 (#FFD447 / #FFE57A) 与象牙白 (#FFF6DC) - 用于标题、徽章与悬停高光
 
 ### 交互设计
 - **悬停效果**: 卡片悬停时有轻微上移和阴影效果
@@ -105,7 +129,7 @@ webnav-hub/
 - ✅ Firefox 97+
 - ✅ Safari 15.4+
 - ✅ 移动浏览器 (iOS Safari 15.4+, Chrome Mobile)
-- ℹ️ 原生 scrollspy（`scroll-target-group`）与滚动状态查询需要 Chrome / Edge 140+，其他浏览器自动使用降级方案
+- ℹ️ 现代 CSS 能力（锚点定位、`scroll-state` 容器查询、滚动驱动动画）在支持的浏览器中增强体验，不支持时自动回退；禁用 JS 也能完整浏览与点击
 
 ## 📱 响应式布局
 
@@ -116,23 +140,26 @@ webnav-hub/
 ## 🔧 自定义配置
 
 ### 修改颜色主题
-在 `index.html` 文件的 `:root` 样式中修改CSS变量：
+主题 token 集中在 `src/style.css` 的 `:root` 中（第 1 层字面色板 → 第 2 层语义变量）：
 
 ```css
 :root {
-  --primary-color: #005BBB;    /* 主色调 */
-  --secondary-color: #F5C84C;  /* 辅助色 */
-  --bg-color: #0A111F;        /* 背景色 */
-  --card-bg-color: #111B2E;    /* 卡片背景色 */
-  --text-color: #fff;          /* 文字颜色 */
+  --flag-blue: #0057b7;       /* 乌克兰旗蓝 */
+  --flag-yellow: #ffd700;     /* 乌克兰旗黄 */
+  --bg: var(--blue-850);      /* 草原夜色背景 #062150 */
+  --bg-deep: var(--blue-900); /* 深一层夜空 #041736 */
+  --gold: var(--gold-400);    /* 麦金点缀 #ffd447 */
+  --text: var(--sky-50);      /* 正文 #eef2fb */
 }
 ```
 
-### 添加新的链接分类
-1. 在HTML中添加新的导航链接
-2. 创建对应的 `<section>` 区域
-3. 使用 `category-title` 类添加分类标题
-4. 使用 `link-grid` 类创建链接网格
+改完运行 `python3 scripts/build.py` 重新生成 `index.html`。
+
+### 添加或调整站点
+1. 在 `src/sites.json` 对应分类的 `sites` 数组中增删条目（`title` / `href` / `icon`）
+2. 若使用新图标，在 `src/sprite.svg` 中添加对应 `<symbol id="icon-…">`（`icon` 值不带 `#`）
+3. 运行 `python3 scripts/build.py && python3 scripts/check.py`
+4. 分类数量与站点总数在构建脚本中有断言，若确需增删分类/总数请同步 `scripts/build.py`、`scripts/check.py` 与 `scripts/verify.py`
 
 ## 🤝 贡献指南
 
@@ -146,7 +173,7 @@ webnav-hub/
 
 ## 📄 许可证
 
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。图标使用 Font Awesome Free 7.3.1（CC BY 4.0），字体 Cormorant Garamond 使用 SIL OFL 1.1（见 `src/fonts/OFL.txt`）。
 
 ## 🇺🇦 支持乌克兰 - 谴责俄罗斯侵略
 
@@ -174,8 +201,7 @@ webnav-hub/
 ## 📞 联系我们
 
 如有问题或建议，请通过以下方式联系：
-- 邮箱: your-email@example.com
-- GitHub Issues: [提交问题](https://github.com/your-username/webnav-hub/issues)
+- GitHub Issues: [提交问题](https://github.com/bbylw3/ua-nav/issues)
 
 ---
 
@@ -187,7 +213,7 @@ An elegant personal navigation website designed with Ukrainian flag color theme,
 
 ## 🌟 Project Features
 
-- **🇺🇦 Ukrainian Theme**: Using the classic blue (#005BBB) and yellow (#F5C84C) colors of the Ukrainian flag
+- **🇺🇦 Ukrainian Theme**: Using the classic blue (#0057B7) and yellow (#FFD700) colors of the Ukrainian flag, woven into a Dnieper summer night of stars, golden wheat and vyshyvanka embroidery
 - **📱 Responsive Design**: Perfect adaptation for desktop, tablet and mobile devices
 - **🎨 Modern UI**: Clean and elegant interface design with excellent user experience
 - **⚡ Fast Navigation**: Smooth scrolling and intelligent navigation functions
@@ -213,9 +239,10 @@ An elegant personal navigation website designed with Ukrainian flag color theme,
 
 - **Frontend Framework**: Pure HTML5 + CSS3 + JavaScript
 - **Styling**: CSS Variables + `@layer` + `clamp()` + container queries
-- **Icons**: Font Awesome Free 6.7.2 (inline SVG sprite, no external requests)
+- **Icons**: Font Awesome Free 7.3.1 (inline SVG sprite, no external requests)
 - **Responsive Layout**: CSS Grid (adaptive `auto-fill`) + Flexbox
 - **Animation Effects**: CSS Transitions + scroll-driven animations (respects `prefers-reduced-motion`)
+- **Maintenance**: sources under `src/` + deterministic single-file build with Python standard-library scripts (see [`AGENTS.md`](AGENTS.md))
 
 ## 🚀 Quick Start
 
@@ -227,8 +254,8 @@ An elegant personal navigation website designed with Ukrainian flag color theme,
 
 1. **Clone the project**
    ```bash
-   git clone https://github.com/your-username/webnav-hub.git
-   cd webnav-hub
+   git clone https://github.com/bbylw3/ua-nav.git
+   cd ua-nav
    ```
 
 2. **Run locally**
@@ -246,21 +273,44 @@ An elegant personal navigation website designed with Ukrainian flag color theme,
 3. **Access the website**
    Open browser and visit `http://localhost:8000` or open `index.html` file directly
 
+### Edit Sites & Rebuild
+
+`index.html` is a build artifact — edit files under `src/` and rebuild:
+
+1. **Site data**: edit `categories[].sites[]` (`title` / `href` / `icon`) in `src/sites.json`
+2. **Build**: `python3 scripts/build.py` regenerates `index.html`
+3. **Checks**: `python3 scripts/check.py` (static) and `python3 scripts/verify.py` (requires Playwright + Chromium)
+
+Styles, interactions, template, icons and fonts live in `src/style.css`, `src/app.js`, `src/template.html`, `src/sprite.svg` and `src/fonts/`. See [`AGENTS.md`](AGENTS.md) for the full AI maintainer guide.
+
 ## 📁 Project Structure
 
 ```
-webnav-hub/
-├── index.html          # Main page file
-├── README.md           # Project documentation
-└── assets/             # Static resource directory (if any)
+ua-nav/
+├── index.html              # Build artifact (the only deployed file, generated by scripts/build.py)
+├── src/
+│   ├── sites.json          # Site data (single source of truth)
+│   ├── template.html       # Page skeleton
+│   ├── style.css           # Styles
+│   ├── app.js              # Interaction script
+│   ├── sprite.svg          # Inline SVG icon sprite
+│   ├── favicon.svg         # Ukrainian flag favicon
+│   └── fonts/              # Subset Cormorant Garamond fonts + OFL license
+├── scripts/
+│   ├── build.py            # Generates index.html
+│   ├── check.py            # Static regression checks
+│   └── verify.py           # Browser runtime verification
+├── AGENTS.md               # AI maintainer guide
+├── LICENSE
+└── README.md
 ```
 
 ## 🎨 Design Philosophy
 
 ### Color System
-- **Primary Color**: Ukrainian Blue (#005BBB) - Symbolizing sky and ocean
-- **Secondary Color**: Ukrainian Yellow (#F5C84C) - Symbolizing sunshine and wheat fields
-- **Background Color**: Dark colors (#0A111F, #111B2E) - Providing comfortable reading experience
+- **Theme Colors**: Ukrainian flag blue (#0057B7) and yellow (#FFD700) — the Dnieper summer night and golden wheat fields
+- **Night Sky Background**: Layered deep blues (#021029, #041736, #062150) for comfortable, immersive reading
+- **Accents**: Wheat gold (#FFD447 / #FFE57A) and ivory (#FFF6DC) for headings, medallions and hover highlights
 
 ### Interaction Design
 - **Hover Effects**: Cards have slight upward movement and shadow effects when hovered
@@ -273,7 +323,7 @@ webnav-hub/
 - ✅ Firefox 97+
 - ✅ Safari 15.4+
 - ✅ Mobile browsers (iOS Safari 15.4+, Chrome Mobile)
-- ℹ️ Native scrollspy (`scroll-target-group`) and scroll-state queries need Chrome / Edge 140+; other browsers use automatic fallbacks
+- ℹ️ Modern CSS features (anchor positioning, `scroll-state` container queries, scroll-driven animations) enhance supported browsers and fall back automatically elsewhere; the page stays fully browsable without JS
 
 ## 📱 Responsive Layout
 
@@ -284,23 +334,26 @@ webnav-hub/
 ## 🔧 Customization
 
 ### Modify Color Theme
-Modify CSS variables in the `:root` style of `index.html` file:
+Theme tokens live in `:root` of `src/style.css` (tier-1 palette → tier-2 semantic variables):
 
 ```css
 :root {
-  --primary-color: #005BBB;    /* Primary color */
-  --secondary-color: #F5C84C;  /* Secondary color */
-  --bg-color: #0A111F;        /* Background color */
-  --card-bg-color: #111B2E;    /* Card background color */
-  --text-color: #fff;          /* Text color */
+  --flag-blue: #0057b7;       /* Ukrainian flag blue */
+  --flag-yellow: #ffd700;     /* Ukrainian flag yellow */
+  --bg: var(--blue-850);      /* steppe night background #062150 */
+  --bg-deep: var(--blue-900); /* deeper night sky #041736 */
+  --gold: var(--gold-400);    /* wheat gold accent #ffd447 */
+  --text: var(--sky-50);      /* body text #eef2fb */
 }
 ```
 
-### Add New Link Categories
-1. Add new navigation links in HTML
-2. Create corresponding `<section>` area
-3. Use `category-title` class to add category title
-4. Use `link-grid` class to create link grid
+Then run `python3 scripts/build.py` to regenerate `index.html`.
+
+### Add or Edit Sites
+1. Add/remove entries (`title` / `href` / `icon`) in the category's `sites` array in `src/sites.json`
+2. For a new icon, add the matching `<symbol id="icon-…">` to `src/sprite.svg` (`icon` values omit `#`)
+3. Run `python3 scripts/build.py && python3 scripts/check.py`
+4. Category and site totals are asserted in the build scripts; update `scripts/build.py`, `scripts/check.py` and `scripts/verify.py` if you intentionally change them
 
 ## 🤝 Contribution Guidelines
 
@@ -314,7 +367,7 @@ Welcome to submit Issues and Pull Requests to improve this project!
 
 ## 📄 License
 
-This project uses MIT License - see [LICENSE](LICENSE) file for details
+This project uses the MIT License - see the [LICENSE](LICENSE) file for details. Icons use Font Awesome Free 7.3.1 (CC BY 4.0); the Cormorant Garamond font uses SIL OFL 1.1 (see `src/fonts/OFL.txt`).
 
 ## 🇺🇦 Support Ukraine - Condemn Russian Aggression
 
@@ -342,8 +395,7 @@ We firmly support the Ukrainian people in resisting Russian aggression. As an op
 ## 📞 Contact Us
 
 If you have any questions or suggestions, please contact us through:
-- Email: your-email@example.com
-- GitHub Issues: [Submit Issue](https://github.com/your-username/webnav-hub/issues)
+- GitHub Issues: [Submit Issue](https://github.com/bbylw3/ua-nav/issues)
 
 ---
 
@@ -355,7 +407,7 @@ If you have any questions or suggestions, please contact us through:
 
 ## 🌟 Особливості проекту
 
-- **🇺🇦 Українська тема**: Використання класичного синього (#005BBB) та жовтого (#F5C84C) кольорів українського прапора
+- **🇺🇦 Українська тема**: Використано класичний синій (#0057B7) та жовтий (#FFD700) кольори українського прапора — ніч над Дніпром, золоті лани пшениці та вишиванка
 - **📱 Адаптивний дизайн**: Ідеальна адаптація для настільних ПК, планшетів та мобільних пристроїв
 - **🎨 Сучасний інтерфейс**: Чистий та елегантний дизайн інтерфейсу з відмінним користувацьким досвідом
 - **⚡ Швидка навігація**: Плавна прокрутка та функції інтелектуальної навігації
@@ -381,9 +433,10 @@ If you have any questions or suggestions, please contact us through:
 
 - **Фронтенд фреймворк**: Чистий HTML5 + CSS3 + JavaScript
 - **Стилі**: CSS Змінні + `@layer` + `clamp()` + контейнерні запити
-- **Іконки**: Font Awesome Free 6.7.2 (вбудований SVG-спрайт, без зовнішніх запитів)
+- **Іконки**: Font Awesome Free 7.3.1 (вбудований SVG-спрайт, без зовнішніх запитів)
 - **Адаптивна верстка**: CSS Grid (адаптивний `auto-fill`) + Flexbox
 - **Анімаційні ефекти**: CSS Transitions + анімації на основі прокрутки (з повагою до `prefers-reduced-motion`)
+- **Супровід**: вихідні файли в `src/` + детермінована збірка одного файлу `index.html` скриптами на стандартній бібліотеці Python (див. [`AGENTS.md`](AGENTS.md))
 
 ## 🚀 Швидкий старт
 
@@ -395,8 +448,8 @@ If you have any questions or suggestions, please contact us through:
 
 1. **Клонування проекту**
    ```bash
-   git clone https://github.com/your-username/webnav-hub.git
-   cd webnav-hub
+   git clone https://github.com/bbylw3/ua-nav.git
+   cd ua-nav
    ```
 
 2. **Локальний запуск**
@@ -414,21 +467,44 @@ If you have any questions or suggestions, please contact us through:
 3. **Доступ до сайту**
    Відкрийте браузер та перейдіть на `http://localhost:8000` або відкрийте файл `index.html` безпосередньо
 
+### Редагування сайтів і повторна збірка
+
+`index.html` — це результат збірки; редагуйте файли в `src/` і перебудовуйте:
+
+1. **Дані сайтів**: редагуйте `categories[].sites[]` (`title` / `href` / `icon`) у `src/sites.json`
+2. **Збірка**: `python3 scripts/build.py` створює новий `index.html`
+3. **Перевірки**: `python3 scripts/check.py` (статичні) та `python3 scripts/verify.py` (потрібні Playwright + Chromium)
+
+Стилі, взаємодія, шаблон, іконки та шрифти зберігаються у `src/style.css`, `src/app.js`, `src/template.html`, `src/sprite.svg` та `src/fonts/`. Повний посібник для AI-супровідників — у [`AGENTS.md`](AGENTS.md).
+
 ## 📁 Структура проекту
 
 ```
-webnav-hub/
-├── index.html          # Головний файл сторінки
-├── README.md           # Документація проекту
-└── assets/             # Каталог статичних ресурсів (якщо є)
+ua-nav/
+├── index.html              # Результат збірки (єдиний файл для розгортання, генерує scripts/build.py)
+├── src/
+│   ├── sites.json          # Дані сайтів (єдине джерело істини)
+│   ├── template.html       # Каркас сторінки
+│   ├── style.css           # Стилі
+│   ├── app.js              # Скрипт взаємодії
+│   ├── sprite.svg          # Вбудований SVG-спрайт іконок
+│   ├── favicon.svg         # Favicon — прапор України
+│   └── fonts/              # Підмножені шрифти Cormorant Garamond + ліцензія OFL
+├── scripts/
+│   ├── build.py            # Генерує index.html
+│   ├── check.py            # Статичні регресійні перевірки
+│   └── verify.py           # Перевірка в браузері (Playwright)
+├── AGENTS.md               # Посібник для AI-супровідників
+├── LICENSE
+└── README.md
 ```
 
 ## 🎨 Філософія дизайну
 
 ### Система кольорів
-- **Основний колір**: Український синій (#005BBB) - Символізує небо та океан
-- **Допоміжний колір**: Український жовтий (#F5C84C) - Символізує сонце та поля пшениці
-- **Колір фону**: Темні кольори (#0A111F, #111B2E) - Забезпечують комфортний досвід читання
+- **Кольори теми**: синій (#0057B7) та жовтий (#FFD700) прапора України — ніч над Дніпром і золоті лани пшениці
+- **Фон нічного неба**: шари глибокого синього (#021029, #041736, #062150) для комфортного читання
+- **Акценти**: золото пшениці (#FFD447 / #FFE57A) та слонова кістка (#FFF6DC) для заголовків, медальйонів і підсвітки при наведенні
 
 ### Дизайн взаємодії
 - **Ефекти наведення**: Картки мають легкий рух вгору та ефекти тіні при наведенні
@@ -441,7 +517,7 @@ webnav-hub/
 - ✅ Firefox 97+
 - ✅ Safari 15.4+
 - ✅ Мобільні браузери (iOS Safari 15.4+, Chrome Mobile)
-- ℹ️ Нативний scrollspy (`scroll-target-group`) та запити стану прокрутки потребують Chrome / Edge 140+; інші браузери використовують автоматичні резервні варіанти
+- ℹ️ Сучасні CSS-можливості (позиціонування якорів, контейнерні запити `scroll-state`, анімації прокрутки) працюють у підтримуваних браузерах і автоматично деградують в інших; сторінка повністю доступна й без JS
 
 ## 📱 Адаптивна верстка
 
@@ -452,23 +528,26 @@ webnav-hub/
 ## 🔧 Налаштування
 
 ### Зміна кольорової теми
-Змініть CSS змінні в стилі `:root` файлу `index.html`:
+Токени теми зібрані в `:root` файлу `src/style.css` (базова палітра → семантичні змінні):
 
 ```css
 :root {
-  --primary-color: #005BBB;    /* Основний колір */
-  --secondary-color: #F5C84C;  /* Допоміжний колір */
-  --bg-color: #0A111F;        /* Колір фону */
-  --card-bg-color: #111B2E;    /* Колір фону картки */
-  --text-color: #fff;          /* Колір тексту */
+  --flag-blue: #0057b7;       /* синій прапора України */
+  --flag-yellow: #ffd700;     /* жовтий прапора України */
+  --bg: var(--blue-850);      /* фон степу вночі #062150 */
+  --bg-deep: var(--blue-900); /* глибше нічне небо #041736 */
+  --gold: var(--gold-400);    /* золото пшениці #ffd447 */
+  --text: var(--sky-50);      /* основний текст #eef2fb */
 }
 ```
 
-### Додавання нових категорій посилань
-1. Додайте нові навігаційні посилання в HTML
-2. Створіть відповідну область `<section>`
-3. Використовуйте клас `category-title` для додавання заголовка категорії
-4. Використовуйте клас `link-grid` для створення сітки посилань
+Після змін виконайте `python3 scripts/build.py`, щоб перебудувати `index.html`.
+
+### Додавання або редагування сайтів
+1. Додайте/видаліть записи (`title` / `href` / `icon`) у масиві `sites` відповідної категорії в `src/sites.json`
+2. Для нової іконки додайте відповідний `<symbol id="icon-…">` у `src/sprite.svg` (значення `icon` без `#`)
+3. Виконайте `python3 scripts/build.py && python3 scripts/check.py`
+4. Кількість категорій і сайтів перевіряється скриптами збірки; за потреби оновіть `scripts/build.py`, `scripts/check.py` та `scripts/verify.py`
 
 ## 🤝 Настанови щодо внеску
 
@@ -482,7 +561,7 @@ webnav-hub/
 
 ## 📄 Ліцензія
 
-Цей проект використовує ліцензію MIT - дивіться файл [LICENSE](LICENSE) для деталей
+Цей проект використовує ліцензію MIT — дивіться файл [LICENSE](LICENSE) для деталей. Іконки — Font Awesome Free 7.3.1 (CC BY 4.0); шрифт Cormorant Garamond — SIL OFL 1.1 (див. `src/fonts/OFL.txt`).
 
 ## 🇺🇦 Підтримка України - Засудження російської агресії
 
@@ -510,8 +589,7 @@ webnav-hub/
 ## 📞 Зв'язатися з нами
 
 Якщо у вас є запитання чи пропозиції, зв'яжіться з нами через:
-- Email: your-email@example.com
-- GitHub Issues: [Надіслати проблему](https://github.com/your-username/webnav-hub/issues)
+- GitHub Issues: [Надіслати проблему](https://github.com/bbylw3/ua-nav/issues)
 
 ---
 
