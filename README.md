@@ -49,6 +49,19 @@
 - **响应式布局**: CSS Grid（自适应 `auto-fill`）+ Flexbox
 - **动画效果**: CSS Transitions + 滚动驱动动画（遵循 `prefers-reduced-motion`）
 - **维护方式**: `src/` 分源维护 + Python 标准库脚本确定性构建单文件 `index.html`（见 [`AGENTS.md`](AGENTS.md)）
+- **规范**: 引入并遵循 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 现代 Web 指南（见「Modern Web Guidance 实践」）
+
+## 🧭 Modern Web Guidance 实践
+
+本项目引入并遵循 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 指南，已落地的主要实践：
+
+- 语义化 `<search>` 搜索区、清晰的 `h1 → h2 → h3` 标题大纲、跳转主内容链接与图标按钮可访问名称
+- 搜索提示使用 DOM API 构建、`aria-live` 去抖播报、输入法组合输入（IME）期间不误清空
+- CSS 锚点定位（`position-anchor` / `anchor()`）绘制导航下划线，`@container scroll-state(stuck: top)` 驱动吸顶导航与回顶按钮，均带 `@supports` 回退
+- 滚动驱动动画：顶部进度条 `scroll(root)`、卡片入场 `view()`，不支持时回退 IntersectionObserver；`prefers-reduced-motion` 逐项降级
+- `prefers-contrast`、`forced-colors`、`pointer: coarse`（44px 触控目标）与安全区适配
+- 浏览器 UI 主题化（`theme-color`、`color-scheme`、`::selection`、`scrollbar-color`、`accent-color`）、`font-size-adjust: from-font`、`text-wrap: balance / pretty`
+- 字体子集化（Cormorant Garamond 两款约 11 KB/款内嵌）、CSP `default-src 'none'`、以 DOM API 替代 `innerHTML`
 
 ## 🚀 快速开始
 
@@ -110,6 +123,40 @@ ua-nav/
 ├── LICENSE
 └── README.md
 ```
+
+## 🌐 部署指南
+
+`index.html` 是零外链的单文件产物：CSS、JS、SVG 图标与字体全部内联，运行时不需要构建步骤，所有路径均为相对路径——可部署在域名根目录或子路径（如 GitHub Pages 的项目路径）下。
+
+> 若修改了 `src/` 下的源码，请先在本地运行 `python3 scripts/build.py`（可选再跑 `python3 scripts/check.py`），把重新生成的 `index.html` 一并提交后再部署。
+
+### GitHub Pages
+1. 将仓库推送到 GitHub（默认分支 `main`）
+2. 打开仓库 **Settings → Pages → Build and deployment**
+3. Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 `/(root)`，点击 **Save**
+4. 约 1 分钟后访问 `https://<你的用户名>.github.io/ua-nav/`
+
+### Cloudflare Pages
+1. 登录 Cloudflare 控制台 → **Workers & Pages → Create → Pages → Connect to Git**
+2. 选择本仓库，Framework preset 选 **None**
+3. Build command 留空，Build output directory 填 `/`
+4. 点击 **Save and Deploy**，完成后使用分配的 `*.pages.dev` 域名访问
+5. 也可选择 **Direct Upload**，直接上传包含 `index.html` 的文件夹
+
+### Netlify
+1. 打开 [app.netlify.com](https://app.netlify.com/) → **Add new site → Import an existing project**，连接 Git 仓库
+2. Build command 留空，Publish directory 填 `.`
+3. 点击 **Deploy site**；或打开 [app.netlify.com/drop](https://app.netlify.com/drop)，把包含 `index.html` 的文件夹拖进去即可部署
+
+### Vercel
+1. 打开 [vercel.com](https://vercel.com/) → **Add New… → Project**，导入本 Git 仓库
+2. Framework Preset 选 **Other**，Build Command 留空，Output Directory 填 `.`
+3. 点击 **Deploy**，完成后使用分配的 `*.vercel.app` 域名访问
+
+### 其他静态托管 / 自建服务器
+- 对象存储（阿里云 OSS、腾讯云 COS、AWS S3 等）或 CDN：上传 `index.html` 并开启静态网站托管即可
+- Nginx / Apache / Caddy：把 `index.html` 放入站点根目录（或任意子目录）直接提供访问，无需额外配置
+- 所有平台都不需要安装依赖；页面没有外部请求，部署后离线打开同样可用
 
 ## 🎨 设计理念
 
@@ -243,6 +290,19 @@ An elegant personal navigation website designed with Ukrainian flag color theme,
 - **Responsive Layout**: CSS Grid (adaptive `auto-fill`) + Flexbox
 - **Animation Effects**: CSS Transitions + scroll-driven animations (respects `prefers-reduced-motion`)
 - **Maintenance**: sources under `src/` + deterministic single-file build with Python standard-library scripts (see [`AGENTS.md`](AGENTS.md))
+- **Guidance**: built following [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) (see “Modern Web Guidance in Practice”)
+
+## 🧭 Modern Web Guidance in Practice
+
+This project follows [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance). Key practices adopted:
+
+- Semantic `<search>` region, a clear `h1 → h2 → h3` heading outline, skip link and accessible names for icon-only controls
+- Search hint built with DOM APIs, debounced `aria-live` announcements and IME-composition-safe Escape handling
+- CSS anchor positioning (`position-anchor` / `anchor()`) for the nav underline and `@container scroll-state(stuck: top)` for the sticky header and back-to-top button, both with `@supports` fallbacks
+- Scroll-driven animations for the top progress bar (`scroll(root)`) and card entry (`view()`), falling back to IntersectionObserver; itemised `prefers-reduced-motion` handling
+- `prefers-contrast`, `forced-colors`, `pointer: coarse` (44px touch targets) and safe-area insets
+- Browser UI theming (`theme-color`, `color-scheme`, `::selection`, `scrollbar-color`, `accent-color`), `font-size-adjust: from-font`, `text-wrap: balance / pretty`
+- Subset embedded fonts (Cormorant Garamond, ~11 KB each), CSP `default-src 'none'`, and DOM APIs instead of `innerHTML`
 
 ## 🚀 Quick Start
 
@@ -304,6 +364,40 @@ ua-nav/
 ├── LICENSE
 └── README.md
 ```
+
+## 🌐 Deployment
+
+`index.html` is a self-contained, zero-dependency file: CSS, JS, the SVG sprite and fonts are all inlined, no build step is needed at runtime, and every path is relative — it works at the domain root or under a subpath (such as a GitHub Pages project site).
+
+> If you changed sources under `src/`, run `python3 scripts/build.py` locally first (optionally `python3 scripts/check.py`) and commit the rebuilt `index.html` before deploying.
+
+### GitHub Pages
+1. Push the repository to GitHub (default branch `main`)
+2. Open **Settings → Pages → Build and deployment**
+3. Source: **Deploy from a branch**; Branch: `main`, folder: `/(root)`; click **Save**
+4. Visit `https://<username>.github.io/ua-nav/` after about a minute
+
+### Cloudflare Pages
+1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**
+2. Pick this repository; Framework preset: **None**
+3. Leave Build command empty; Build output directory: `/`
+4. Click **Save and Deploy**, then open the assigned `*.pages.dev` URL
+5. **Direct Upload** also works: upload the folder containing `index.html`
+
+### Netlify
+1. [app.netlify.com](https://app.netlify.com/) → **Add new site → Import an existing project** and connect the Git repository
+2. Leave Build command empty; Publish directory: `.`
+3. Click **Deploy site**; or drag the folder containing `index.html` onto [app.netlify.com/drop](https://app.netlify.com/drop)
+
+### Vercel
+1. [vercel.com](https://vercel.com/) → **Add New… → Project**, import this Git repository
+2. Framework Preset: **Other**; leave Build Command empty; Output Directory: `.`
+3. Click **Deploy**, then use the assigned `*.vercel.app` URL
+
+### Other static hosts / self-hosting
+- Object storage (Alibaba OSS, Tencent COS, AWS S3, etc.) or CDN: upload `index.html` and enable static website hosting
+- Nginx / Apache / Caddy: drop `index.html` into the site root (or any subdirectory) and serve it — no extra configuration needed
+- No dependencies need to be installed on any platform; with zero external requests the page also works offline
 
 ## 🎨 Design Philosophy
 
@@ -437,6 +531,19 @@ If you have any questions or suggestions, please contact us through:
 - **Адаптивна верстка**: CSS Grid (адаптивний `auto-fill`) + Flexbox
 - **Анімаційні ефекти**: CSS Transitions + анімації на основі прокрутки (з повагою до `prefers-reduced-motion`)
 - **Супровід**: вихідні файли в `src/` + детермінована збірка одного файлу `index.html` скриптами на стандартній бібліотеці Python (див. [`AGENTS.md`](AGENTS.md))
+- **Настанови**: проект створено за [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) (див. «Modern Web Guidance на практиці»)
+
+## 🧭 Modern Web Guidance на практиці
+
+Проект створено за настановами [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance). Основні впроваджені практики:
+
+- Семантична область `<search>`, чітка структура заголовків `h1 → h2 → h3`, посилання для переходу до вмісту та доступні назви для кнопок-іконок
+- Підказка пошуку будується через DOM API, оголошення `aria-live` з дебаунсом, безпечна обробка Escape під час IME-введення
+- CSS-позиціонування якорів (`position-anchor` / `anchor()`) для підкреслення навігації та `@container scroll-state(stuck: top)` для липкої шапки й кнопки «вгору» — з резервними варіантами `@supports`
+- Анімації, керовані прокруткою: прогрес-бар (`scroll(root)`) і поява карток (`view()`), з відкатом на IntersectionObserver; покрокова обробка `prefers-reduced-motion`
+- `prefers-contrast`, `forced-colors`, `pointer: coarse` (цілі 44px) та відступи безпечної зони
+- Оформлення інтерфейсу браузера (`theme-color`, `color-scheme`, `::selection`, `scrollbar-color`, `accent-color`), `font-size-adjust: from-font`, `text-wrap: balance / pretty`
+- Підмножені вбудовані шрифти (Cormorant Garamond, ~11 КБ кожен), CSP `default-src 'none'` і DOM API замість `innerHTML`
 
 ## 🚀 Швидкий старт
 
@@ -498,6 +605,40 @@ ua-nav/
 ├── LICENSE
 └── README.md
 ```
+
+## 🌐 Розгортання
+
+`index.html` — самодостатній файл без зовнішніх залежностей: CSS, JS, SVG-спрайт і шрифти вбудовані, збірка під час роботи не потрібна, а всі шляхи відносні — файл працює в корені домену й у підкаталозі (наприклад, на GitHub Pages).
+
+> Якщо ви змінювали файли в `src/`, спершу виконайте локально `python3 scripts/build.py` (за бажанням `python3 scripts/check.py`) і закомітьте оновлений `index.html` перед розгортанням.
+
+### GitHub Pages
+1. Запуште репозиторій на GitHub (гілка за замовчуванням `main`)
+2. Відкрийте **Settings → Pages → Build and deployment**
+3. Source: **Deploy from a branch**; Branch: `main`, каталог `/(root)`; натисніть **Save**
+4. Приблизно за хвилину відкрийте `https://<ім'я-користувача>.github.io/ua-nav/`
+
+### Cloudflare Pages
+1. Консоль Cloudflare → **Workers & Pages → Create → Pages → Connect to Git**
+2. Оберіть цей репозиторій; Framework preset: **None**
+3. Build command залиште порожнім; Build output directory: `/`
+4. Натисніть **Save and Deploy** та відкрийте виданий домен `*.pages.dev`
+5. Також працює **Direct Upload** — завантажте теку з `index.html`
+
+### Netlify
+1. [app.netlify.com](https://app.netlify.com/) → **Add new site → Import an existing project**, підключіть Git-репозиторій
+2. Build command залиште порожнім; Publish directory: `.`
+3. Натисніть **Deploy site**; або перетягніть теку з `index.html` на [app.netlify.com/drop](https://app.netlify.com/drop)
+
+### Vercel
+1. [vercel.com](https://vercel.com/) → **Add New… → Project**, імпортуйте Git-репозиторій
+2. Framework Preset: **Other**; Build Command залиште порожнім; Output Directory: `.`
+3. Натисніть **Deploy** та відкрийте виданий домен `*.vercel.app`
+
+### Інші статичні хостинги / власний сервер
+- Об'єктне сховище (Alibaba OSS, Tencent COS, AWS S3 тощо) або CDN: завантажте `index.html` і увімкніть статичний веб-хостинг
+- Nginx / Apache / Caddy: покладіть `index.html` у корінь сайту (або будь-який підкаталог) — додаткове налаштування не потрібне
+- На жодній платформі не треба встановлювати залежності; без зовнішніх запитів сторінка працює й офлайн
 
 ## 🎨 Філософія дизайну
 
